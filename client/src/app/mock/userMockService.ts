@@ -1,12 +1,13 @@
 import { HttpRequest, HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { User } from "../models/user";
+import { MockService } from "./mockInterceptor";
 
 @Injectable({
   providedIn: 'root',
 })
-export class UserMockService{
-    private users: User[] = [
+export class UserMockService implements MockService{
+    private _users: User[] = [
         {
             id: 1,
             username: "myName",
@@ -23,11 +24,10 @@ export class UserMockService{
     
     handle(req: HttpRequest<any>) : HttpResponse<any>{
         let match;
-        if(req.url == "/api/users")
+        if(req.url == "api/users" && req.method === 'GET')
             return this.getUsers();
-        if((match = req.url.match(/\/api\/users\/(\d+$)/)) && req.method === 'GET')
-            console.log(match);
-            //return this.getUser(match.groups[0])
+        if((match = req.url.match(/api\/users\/(\d+$)/)?.[1]) && req.method === 'GET')
+            return this.getUser(Number(match));
 
         return new HttpResponse({
             status: 400,
@@ -39,12 +39,12 @@ export class UserMockService{
     private getUsers() : HttpResponse<User[]> {
         return new HttpResponse({
             status: 200,
-            body: this.users
+            body: this._users
         });
     }
 
     private getUser(id: number) : HttpResponse<User>{
-        const user = this.users.find(u => u.id == id);
+        const user = this._users.find(u => u.id == id);
         
         if(user){
             return new HttpResponse({
