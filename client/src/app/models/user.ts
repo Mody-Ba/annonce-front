@@ -7,11 +7,11 @@ export interface User{
     email: string,
     firstName: string,
     lastName: string,
-    phoneNumber: string,
     addressLine: string,
+    phoneNumber: string,
     city: string,
     stateId: string,
-    state?: State
+    state? : State,
     countryId: string,
     country?: Country
 }
