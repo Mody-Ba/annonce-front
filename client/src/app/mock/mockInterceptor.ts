@@ -1,0 +1,36 @@
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HttpResponse } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { delay, Observable, of } from "rxjs";
+import { UserMockService } from "./userMockService";
+import { PostMockService } from "./postMockService";
+import { LocationMockService } from "./locationMockService";
+
+export interface MockService{
+    handle(req: HttpRequest<any>) : HttpResponse<any>
+}
+
+@Injectable()
+export class MockInterceptor implements HttpInterceptor{
+
+    constructor(
+        private userMockService: UserMockService,
+        private postMockService: PostMockService,
+        private locationMockService: LocationMockService
+    ) {}
+    
+    intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+        var res : HttpResponse<any> | undefined;
+
+        if(req.url.startsWith('api/users'))
+            res = this.userMockService.handle(req);
+        if(req.url.startsWith('api/posts'))
+            res = this.postMockService.handle(req);
+        if(req.url.startsWith('api/locations'))
+            res = this.locationMockService.handle(req);
+        if(res)
+            return of(res).pipe(delay(500))
+        
+        return next.handle(req);
+    }
+
+}

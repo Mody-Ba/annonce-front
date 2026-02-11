@@ -15,9 +15,9 @@ export interface Post{
     addressLine: string,
     city: string,
     stateId: string,
-    state: State,
+    state?: State,
     countryId: string,
-    country: Country,
+    country?: Country,
     user?: User,
 
 }
