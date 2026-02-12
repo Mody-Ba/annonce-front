@@ -1,0 +1,17 @@
+<h2>Détails du Post</h2>
+
+@if (post) {
+
+  <p><strong>Titre :</strong> {{ post.title }}</p>
+  <p><strong>Description :</strong> {{ post.longDescription }}</p>
+  <p><strong>Prix :</strong> {{ post.price }}</p>
+  <p><strong>Ville :</strong> {{ post.city }}</p>
+  <p><strong>Province :</strong> {{ post.state?.name }}</p>
+  <p><strong>Pays :</strong> {{ post.country?.name }}</p>
+
+}
+
+<br>
+
+<a routerLink="/">Retour</a>
+

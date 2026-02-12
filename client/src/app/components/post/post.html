@@ -1,1 +1,43 @@
-<p>post works!</p>
+<table class="post-table">
+  <thead>
+  <tr>
+    <th>Titre</th>
+    <th>Prix</th>
+    <th>Ville</th>
+    <th>Province</th>
+    <th>Pays</th>
+    <th>Propriétaire</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
+
+    @for (p of postList; track $index) {
+
+      <tr>
+        <td>{{ p.title }}</td>
+        <td>{{ p.price }} $</td>
+        <td>{{ p.city }}</td>
+        <td>{{ p.state.name }}</td>
+        <td>{{ p.country.name }}</td>
+
+        <td>
+          {{ p.user?.firstName }} {{ p.user?.lastName }}
+        </td>
+
+        <td>
+          <a [routerLink]="['/details', $index]">
+            Voir détails
+          </a>
+        </td>
+      </tr>
+
+    }
+
+  </tbody>
+</table>
+
+<br>
+
+

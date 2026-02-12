@@ -1,13 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {Post} from './components/post/post';
+import {PostComponent} from './components/post/post';
 import {User} from './components/user/user';
 import {Country} from './components/country/country';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,Post,User,Country],
+  imports: [RouterOutlet,PostComponent,User,Country],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
