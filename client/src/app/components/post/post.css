@@ -1,34 +1,64 @@
-.student-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 12px;
-  font-family: Arial, sans-serif;
+.main-card {
+  margin: 30px;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 15px;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+th.mat-header-cell {
+  font-weight: 600;
   font-size: 14px;
+  color: #374151;
+  background: #f3f4f6;
 }
 
-.student-table thead {
-  background: #2c3e50;
-  color: #fff;
+td.mat-cell {
+  padding: 14px;
+  font-size: 13px;
 }
 
-.post-table th {
-  padding: 10px;
-  text-align: left;
-  font-size: 13px; /* plus petit */
-  letter-spacing: 0.2px;
+.price {
+  color: #16a34a;
+  font-weight: bold;
 }
 
-.post-table td {
-  padding: 10px;
-  border-bottom: 1px solid #e6e6e6;
-  vertical-align: middle;
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
-.post-table tbody tr:nth-child(even) {
-  background: #f7f7f7;
+.active {
+  background: #dcfce7;
+  color: #166534;
 }
 
-.post-table tbody tr:hover {
-  background: #eaf2ff;
+.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.views {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.clickable-row:hover {
+  background-color: #f9fafb;
   cursor: pointer;
+  transition: 0.2s ease;
 }

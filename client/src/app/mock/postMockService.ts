@@ -8,25 +8,59 @@ import { Post } from "../models/post";
 })
 export class PostMockService implements MockService{
 
-    private _posts : Post[] = [
-        {
-            id: 1,
-            userId: 1,
-            title: 'Title',
-            shortDescription: 'short description',
-            longDescription: 'long description',
-            price: 100,
-            availableDate: new Date(2026, 0, 1),
-            isActive: true,
-            views: 5,
-            addressLine: "123 rue abc",
-            city: "aaa",
-            stateId: "QC",
-            countryId: "CA"  
-        }
-    ];
+  private _posts: Post[] = [
+    {
+      id: 1,
+      userId: 1,
+      title: 'Appartement à louer',
+      shortDescription: 'Beau 3½ au centre-ville',
+      longDescription: 'Grand appartement lumineux proche des services',
+      price: 900,
+      availableDate: new Date(2026, 0, 1),
+      isActive: true,
+      views: 5,
+      addressLine: "123 Rue Principale",
+      city: "Montréal",
+      stateId: "QC",
+      state: {
+        id: "QC",
+        name: "Québec",
+        countryId: "CA"
+      },
+      countryId: "CA",
+      country: {
+        id: "CA",
+        name: "Canada"
+      },
+      user: {
+        id: 1,
+        username: "mody",
+        email: "mody@gmail.com",
+        firstName: "Mody",
+        lastName: "Ba",
+        addressLine: "123 Rue Principale",
+        phoneNumber: "40340340340",
+        city: "Montréal",
+        stateId: "QC",
+        state: {
+          id: "QC",
+          name: "Québec",
+          countryId: "CA",
+        },
+          countryId: "CA",
+          country: {
+            id: "CA",
+            name: "Canada"
+          }
 
-    handle(req: HttpRequest<any>): HttpResponse<any> {
+
+        }
+      }
+
+  ];
+
+
+  handle(req: HttpRequest<any>): HttpResponse<any> {
         let match;
 
         if(req.url == "api/posts" && req.method === 'GET')
@@ -43,14 +77,14 @@ export class PostMockService implements MockService{
         });
     }
 
-    private getPosts(): HttpResponse<Post[]>{
+     getPosts(): HttpResponse<Post[]>{
         return new HttpResponse({
             status: 200,
             body: this._posts
         })
     }
 
-    private getPost(id: number): HttpResponse<Post>{
+     getPost(id: number): HttpResponse<Post>{
         const post = this._posts.find(p => p.id == id);
 
         if(post){
