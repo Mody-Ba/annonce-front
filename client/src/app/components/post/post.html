@@ -114,6 +114,22 @@
           style="cursor: pointer;">
       </tr>
 
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let p">
+          <button mat-button color="primary"
+                  [routerLink]="['/editPost', p.id]">
+            Edit
+          </button>
+        </td>
+      </ng-container>
+
+
+
+
+
+
 
     </table>
 

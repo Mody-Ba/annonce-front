@@ -47,7 +47,8 @@ export class PostComponent implements OnInit{
     'city',
     'state',
     'country',
-    'user'
+    'user',
+    'actions'
   ];
 
 
@@ -58,7 +59,9 @@ export class PostComponent implements OnInit{
       const response = this.postMockService.getPosts();
       this.posts = response.body!
 
-  }
+
+
+    }
 
 
 }

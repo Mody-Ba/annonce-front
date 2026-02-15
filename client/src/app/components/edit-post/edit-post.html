@@ -1,0 +1,30 @@
+<h2>Modifier le Post</h2>
+
+@if (postEdit) {
+
+  <div>
+
+    <label>Titre :</label><br>
+    <input type="text" [(ngModel)]="postEdit.title">
+    <br><br>
+
+    <label>Description :</label><br>
+    <textarea [(ngModel)]="postEdit.longDescription"></textarea>
+    <br><br>
+
+    <label>Prix :</label><br>
+    <input type="number" [(ngModel)]="postEdit.price">
+    <br><br>
+
+    <label>Ville :</label><br>
+    <input type="text" [(ngModel)]="postEdit.city">
+    <br><br>
+
+    <button (click)="save()">Sauvegarder</button>
+
+  </div>
+
+}
+
+<br>
+<a routerLink="/">Retour</a>
