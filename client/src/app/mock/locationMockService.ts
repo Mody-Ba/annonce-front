@@ -3,35 +3,16 @@ import { MockService } from "./mockInterceptor";
 import { Country } from "../models/country";
 import { State } from "../models/state";
 import { Injectable } from "@angular/core";
+import { LocationMockRepository } from "./locationMockRepository";
 
 @Injectable({
   providedIn: 'root',
 })
 export class LocationMockService implements MockService{
 
-    private _countries: Country[] = [
-        {
-            id: "CA",
-            name: "Canada"
-        },
-        {
-            id: "US",
-            name: "United States"
-        }
-    ];
-
-    private _states: State[] = [
-        {
-            id: "QC",
-            countryId: "CA",
-            name: "Quebec"
-        },
-        {
-            id: "ON",
-            countryId: "CA",
-            name: "Ontario"
-        }
-    ];
+    constructor(
+        private locationMockRepository: LocationMockRepository
+    ) {}
 
     handle(req: HttpRequest<any>): HttpResponse<any> {
         let match;
@@ -50,19 +31,19 @@ export class LocationMockService implements MockService{
     private getCountries() : HttpResponse<Country[]>{
         return new HttpResponse({
             status: 200,
-            body: this._countries
+            body: this.locationMockRepository.getCountries()
         });
     }
 
     private getStates(countryId: string): HttpResponse<State[]>{
-        const country = this._countries.find(c => c.id === countryId);
+        const country = this.locationMockRepository.getCountry(countryId);
         if(!country){
             return new HttpResponse({
                 status: 404
             });
         }
 
-        const states = this._states.filter(s => s.countryId === countryId);
+        const states = this.locationMockRepository.getCountryStates(countryId);
 
         if(states){
             return new HttpResponse({
