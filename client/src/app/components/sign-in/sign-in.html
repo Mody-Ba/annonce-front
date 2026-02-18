@@ -1,0 +1,94 @@
+<div class="h-full flex items-center justify-center">
+    <div class="shadow-md bg-white h-135 w-125 rounded-2xl p-4">
+        <form class="p-10 flex flex-col items-center gap-3 h-full overflow-y-scroll scrollbar">
+            <div class="flex flex-col items-center gap-2">
+                <h1 class="text-4xl font-bold">Inscription</h1>
+                <h3 class="text-gray-400 text-lg">Création d'un compte</h3>
+            </div>
+            <mat-divider class="w-full bg-gray-300"></mat-divider>
+            <div class="flex w-full justify-between">
+                <div class="w-45/100 flex flex-col gap-2">
+                    <label for="fname" class="text-base font-medium">Prénom*</label>
+                    <mat-form-field appearance="outline" id="fname" class="w-full">
+                        <input matInput type="text" placeholder="Prénom">
+                    </mat-form-field>
+                </div>
+                <div class="w-45/100 flex flex-col gap-2">
+                    <label for="lname" class="text-base font-medium">Nom*</label>
+                    <mat-form-field appearance="outline" id="lname" class="w-full">
+                        <input matInput type="text" placeholder="Nom">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+                <label for="username" class="text-base font-medium">Nom d'utilisateur*</label>
+                <mat-form-field appearance="outline" id="username" class="w-full">
+                    <mat-icon matPrefix>person</mat-icon>
+                    <input matInput type="text" placeholder="Nom d'utilisateur">
+                </mat-form-field>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+                <label for="email" class="text-base font-medium">E-mail*</label>
+                <mat-form-field appearance="outline" id="email" class="w-full">
+                    <mat-icon matPrefix>mail</mat-icon>
+                    <input matInput type="text" placeholder="E-mail">
+                </mat-form-field>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+                <label for="phone-number" class="text-base font-medium">Téléphone*</label>
+                <mat-form-field appearance="outline" id="phone-number" class="w-full">
+                    <mat-icon matPrefix>phone</mat-icon>
+                    <input matInput type="text" placeholder="Téléphone">
+                </mat-form-field>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+                <label for="address-line" class="text-base font-medium">Adresse*</label>
+                <mat-form-field appearance="outline" id="address-line" class="w-full">
+                    <mat-icon matPrefix>home</mat-icon>
+                    <input matInput type="text" placeholder="Adresse">
+                </mat-form-field>
+            </div>
+            <div class="flex w-full justify-between">
+                <div class="w-45/100 flex flex-col gap-2">
+                    <label for="country" class="text-base font-medium">Pays*</label>
+                    <mat-form-field appearance="outline" id="country" class="w-full">
+                        <mat-select>
+
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="w-45/100 flex flex-col gap-2">
+                    <label for="state" class="text-base font-medium">État/Provice*</label>
+                    <mat-form-field appearance="outline" id="state" class="w-full">
+                        <mat-select>
+                            
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+                <label for="password" class="text-base font-medium">Mot de passe*</label>
+                <mat-form-field appearance="outline" id="password" class="w-full">
+                    <mat-icon matPrefix>lock</mat-icon>
+                    <input matInput type="password" placeholder="Mot de passe">
+                </mat-form-field>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+                <label for="password-confirmation" class="text-base font-medium">Confirmez le mot de passe*</label>
+                <mat-form-field appearance="outline" id="password-confirmation" class="w-full">
+                    <mat-icon matPrefix>lock</mat-icon>
+                    <input matInput type="password" placeholder="Mot de passe">
+                </mat-form-field>
+            </div>
+            <div class="w-full flex flex-col items-center gap-1">
+                <button matButton="filled" class="w-full">
+                    S'inscrire
+                </button>
+                <span>
+                    Vous avez déjà un compte ?
+                    <a class="hover:cursor-pointer text-blue-500 hover:text-blue-700" routerLink="/login">Connectez-vous</a>
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
