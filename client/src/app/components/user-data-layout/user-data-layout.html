@@ -1,0 +1,25 @@
+<mat-drawer-container class="example-container h-full">
+    <mat-drawer mode="side" opened id="drawer">
+        <div class="flex flex-col text-xl pl-2 gap-4 pt-5">
+            <a matButton class="flex gap-2" routerLink="." routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
+                <mat-icon>list_alt</mat-icon>
+                Mes Annonces
+            </a>
+            <a matButton class="flex gap-2" routerLink="./messages" routerLinkActive="route-active">
+                <mat-icon>email</mat-icon>
+                Messages
+            </a>
+            <a matButton class="flex gap-2" routerLink="./profile" routerLinkActive="route-active">
+                <mat-icon>person</mat-icon>
+                Profil
+            </a>
+            <a matButton class="flex gap-2" routerLink="" routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
+                <mat-icon>person_off</mat-icon>
+                Déconnexion
+            </a>
+        </div>
+    </mat-drawer>
+    <mat-drawer-content class="h-full">
+        <router-outlet></router-outlet>
+    </mat-drawer-content>
+</mat-drawer-container>
