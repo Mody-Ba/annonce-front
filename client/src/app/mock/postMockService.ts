@@ -39,7 +39,7 @@ export class PostMockService implements MockService{
         firstName: "Mody",
         lastName: "Ba",
         addressLine: "123 Rue Principale",
-        phoneNumber: "40340340340",
+        phoneNumbers: ["40340340340"],
         city: "Montréal",
         stateId: "QC",
         state: {
@@ -113,5 +113,12 @@ export class PostMockService implements MockService{
             status: 404
         });
     }
+  updatePost(updatedPost: Post) {
+    const index = this._posts.findIndex(p => p.id === updatedPost.id);
+    if (index !== -1) {
+      this._posts[index] = updatedPost;
+    }
+  }
+
 
 }

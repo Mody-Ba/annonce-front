@@ -14,14 +14,14 @@ export class UserMockService implements MockService{
             email: "email",
             firstName: "fname",
             lastName: "lname",
-            phoneNumber: "911",
+            phoneNumbers: ["911"],
             addressLine: "111 rue abc",
             city: "TR",
             stateId: "QC",
             countryId: "CA"
         }
     ]
-    
+
     handle(req: HttpRequest<any>) : HttpResponse<any>{
         let match;
         if(req.url == "api/users" && req.method === 'GET')
@@ -45,14 +45,14 @@ export class UserMockService implements MockService{
 
     private getUser(id: number) : HttpResponse<User>{
         const user = this._users.find(u => u.id == id);
-        
+
         if(user){
             return new HttpResponse({
                 status: 200,
                 body: user
             });
         }
-        
+
         return new HttpResponse({
             status: 404
         });

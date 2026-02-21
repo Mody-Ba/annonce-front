@@ -8,7 +8,7 @@ export interface User{
     firstName: string,
     lastName: string,
     addressLine: string,
-    phoneNumber: string,
+    phoneNumbers: string[],
     city: string,
     stateId: string,
     state? : State,

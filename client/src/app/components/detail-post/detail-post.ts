@@ -4,11 +4,16 @@ import { Post } from '../../models/post';
 import { CommonModule } from '@angular/common';
 import {PostMockService} from '../../mock/postMockService';
 import {HttpResponse} from '@angular/common/http';
+import {MatCardModule} from '@angular/material/card';
+import {MatButtonModule} from '@angular/material/button';
+import {MatDividerModule} from '@angular/material/divider';
 
 @Component({
   selector: 'app-post-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule,MatCardModule,
+    MatButtonModule,
+    MatDividerModule],
   templateUrl: './detail-post.html'
 })
 export class DetailPost implements OnInit {
