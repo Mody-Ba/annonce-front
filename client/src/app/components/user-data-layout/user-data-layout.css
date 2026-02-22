@@ -1,0 +1,27 @@
+.mdc-button{
+    justify-content: start;
+}
+
+.mat-mdc-button{
+    font-size: large;
+}
+
+.mat-mdc-button>.mat-icon, .mat-mdc-unelevated-button>.mat-icon, .mat-mdc-raised-button>.mat-icon, .mat-mdc-outlined-button>.mat-icon, .mat-tonal-button>.mat-icon{
+    font-size: 1.5rem;
+    height: 1.5rem;
+    width: 1.5rem;
+}
+
+.mat-mdc-button:not(:disabled){
+    color: black;
+}
+
+.mat-mdc-button:not(:disabled).route-active{
+    color: var(--mat-button-text-label-text-color, var(--mat-sys-primary));
+}
+
+#drawer{
+    box-shadow: 0px 0px 4px 0px rgb(0 0 0 / 0.1);
+    border-radius: 0;
+    background-color: white;
+}

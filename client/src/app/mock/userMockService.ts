@@ -2,25 +2,15 @@ import { HttpRequest, HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { User } from "../models/user";
 import { MockService } from "./mockInterceptor";
+import { UserMockRepository } from "./userMockRepository";
 
 @Injectable({
   providedIn: 'root',
 })
-export class UserMockService implements MockService{
-    private _users: User[] = [
-        {
-            id: 1,
-            username: "myName",
-            email: "email",
-            firstName: "fname",
-            lastName: "lname",
-            phoneNumbers: ["911"],
-            addressLine: "111 rue abc",
-            city: "TR",
-            stateId: "QC",
-            countryId: "CA"
-        }
-    ]
+export class UserMockService implements MockService{   
+    constructor(
+        private userMockRepository: UserMockRepository
+    ) {}
 
     handle(req: HttpRequest<any>) : HttpResponse<any>{
         let match;
@@ -39,13 +29,13 @@ export class UserMockService implements MockService{
     private getUsers() : HttpResponse<User[]> {
         return new HttpResponse({
             status: 200,
-            body: this._users
+            body: this.userMockRepository.getUsers()
         });
     }
 
     private getUser(id: number) : HttpResponse<User>{
-        const user = this._users.find(u => u.id == id);
-
+        const user = this.userMockRepository.getUser(id);
+        
         if(user){
             return new HttpResponse({
                 status: 200,
