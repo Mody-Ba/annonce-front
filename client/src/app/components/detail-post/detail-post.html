@@ -1,0 +1,49 @@
+<mat-card *ngIf="post" class="detail-card">
+
+  <mat-card-title>
+    {{ post.title }}
+  </mat-card-title>
+
+  <mat-card-subtitle>
+    {{ post.price }} $ • {{ post.city }}
+  </mat-card-subtitle>
+
+  <mat-divider></mat-divider>
+
+  <mat-card-content>
+
+    <h3>Description</h3>
+    <p>{{ post.longDescription }}</p>
+
+    <mat-divider></mat-divider>
+
+    <h3>Informations</h3>
+
+    <p><strong>ID :</strong> {{ post.id }}</p>
+    <p><strong>Date :</strong> {{ post.availableDate | date }}</p>
+    <p><strong>Actif :</strong> {{ post.isActive ? 'Oui' : 'Non' }}</p>
+    <p><strong>Vues :</strong> {{ post.views }}</p>
+
+    <mat-divider></mat-divider>
+
+    <h3>Localisation</h3>
+
+    <p><strong>Adresse :</strong> {{ post.addressLine }}</p>
+    <p><strong>Ville :</strong> {{ post.city }}</p>
+    <p><strong>Province :</strong> {{ post.state?.name }}</p>
+    <p><strong>Pays :</strong> {{ post.country?.name }}</p>
+
+    <mat-divider></mat-divider>
+
+    <h3>Propriétaire</h3>
+
+    <p><strong>Nom :</strong> {{ post.user?.firstName }} {{ post.user?.lastName }}</p>
+    <p><strong>Email :</strong> {{ post.user?.email }}</p>
+
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-stroked-button routerLink="/">Retour</button>
+  </mat-card-actions>
+
+</mat-card>

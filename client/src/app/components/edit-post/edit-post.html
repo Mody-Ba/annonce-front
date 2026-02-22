@@ -1,0 +1,128 @@
+<form  [formGroup]="postForm" class="edit-container">
+
+  <h2>Modifier Post</h2>
+
+  <!-- TITLE -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title">
+  </mat-form-field>
+
+  <!-- SHORT DESCRIPTION -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Short Description</mat-label>
+    <input matInput formControlName="shortDescription">
+  </mat-form-field>
+
+  <!-- PRICE -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Price</mat-label>
+    <input matInput type="number" formControlName="price">
+  </mat-form-field>
+
+  <!-- CITY -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>City</mat-label>
+    <input matInput formControlName="city">
+  </mat-form-field>
+
+  <!-- ADDRESS LINE -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Address</mat-label>
+    <input matInput formControlName="addressLine">
+  </mat-form-field>
+
+  <!-- DATE -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Date</mat-label>
+    <input matInput type="date" formControlName="availableDate">
+  </mat-form-field>
+
+  <!-- ACTIVE -->
+  <mat-checkbox formControlName="isActive">
+    Active
+  </mat-checkbox>
+
+  <!-- VIEWS -->
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Views</mat-label>
+    <input matInput type="number" formControlName="views">
+  </mat-form-field>
+
+  <!-- STATE -->
+  <div formGroupName="state" class="section">
+    <h3>State</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="id">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Country ID</mat-label>
+      <input matInput formControlName="countryId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+  </div>
+
+  <!-- COUNTRY -->
+  <div formGroupName="country" class="section">
+    <h3>Country</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="id">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+  </div>
+
+  <!-- USER -->
+  <div formGroupName="user" class="section">
+
+    <h3>User</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+    </mat-form-field>
+
+    <!-- PHONE NUMBERS -->
+    <div formArrayName="phoneNumbers">
+
+      <div *ngFor="let phone of phoneNumbers.controls; let i = index">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone {{ i + 1 }}</mat-label>
+          <input matInput [formControlName]="i">
+        </mat-form-field>
+
+      </div>
+
+      <button mat-raised-button type="button" (click)="addPhone()">
+        Ajouter numéro
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <button mat-raised-button color="primary"  (click)="save()">
+    Save
+  </button>
+
+</form>

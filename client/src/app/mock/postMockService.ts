@@ -2,29 +2,18 @@ import { Injectable } from "@angular/core";
 import { MockService } from "./mockInterceptor";
 import { HttpRequest, HttpResponse } from "@angular/common/http";
 import { Post } from "../models/post";
+import { PostMockRepository } from "./postMockRepository";
+import { UserMockRepository } from "./userMockRepository";
 
 @Injectable({
   providedIn: 'root',
 })
 export class PostMockService implements MockService{
 
-    private _posts : Post[] = [
-        {
-            id: 1,
-            userId: 1,
-            title: 'Title',
-            shortDescription: 'short description',
-            longDescription: 'long description',
-            price: 100,
-            availableDate: new Date(2026, 0, 1),
-            isActive: true,
-            views: 5,
-            addressLine: "123 rue abc",
-            city: "aaa",
-            stateId: "QC",
-            countryId: "CA"  
-        }
-    ];
+    constructor(
+        private postMockRepository : PostMockRepository,
+        private userMockRepository : UserMockRepository
+    ) {}
 
     handle(req: HttpRequest<any>): HttpResponse<any> {
         let match;
@@ -43,15 +32,15 @@ export class PostMockService implements MockService{
         });
     }
 
-    private getPosts(): HttpResponse<Post[]>{
+     getPosts(): HttpResponse<Post[]>{
         return new HttpResponse({
             status: 200,
-            body: this._posts
+            body: this.postMockRepository.getPosts()
         })
     }
 
-    private getPost(id: number): HttpResponse<Post>{
-        const post = this._posts.find(p => p.id == id);
+     getPost(id: number): HttpResponse<Post>{
+        const post = this.postMockRepository.getPost(id);
 
         if(post){
             return new HttpResponse({
@@ -66,7 +55,14 @@ export class PostMockService implements MockService{
     }
 
     private getUserPost(userId: number): HttpResponse<Post[]>{
-        const posts = this._posts.filter(p => p.userId === userId) ?? [];
+        const user = this.userMockRepository.getUser(userId);
+        if(!user){
+            return new HttpResponse({
+                status: 404
+            });
+        }
+
+        const posts = this.postMockRepository.getUserPosts(userId);
 
         if(posts){
             return new HttpResponse({
@@ -79,5 +75,20 @@ export class PostMockService implements MockService{
             status: 404
         });
     }
+    updatePost(updatedPost: Post) {
+        const res = this.postMockRepository.updatePost(updatedPost);
+
+        if(!res){
+            return new HttpResponse({
+                status: 404
+            })
+        }
+        
+        return new HttpResponse({
+                status: 200,
+                body: res
+        }); 
+    }
+
 
 }
