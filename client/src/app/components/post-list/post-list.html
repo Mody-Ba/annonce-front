@@ -1,0 +1,18 @@
+<mat-grid-list [cols]="cols" rowHeight="1:2" gutterSize="10px">
+    @for(post of posts$ | async; track post.id){
+        <mat-grid-tile class="rounded-md shadow-md">
+            <!-- <app-post-card [post]="post"></app-post-card> -->
+             <div class="flex flex-col shadow-md justify-between bg-white w-full h-full">
+                <img class="h-1/2 object-fit" src="/images/{{post.images[0]}}"/>
+                <div class="h-1/2 flex flex-col shadow-md gap-4 justify-between p-4">
+                    <div>
+                        <p class="text-blue-950 font-semibold">{{post.title}}</p>
+                        <p class="text-blue-950 font-semibold">{{post.price}}<small>$/mois</small></p>
+                    </div>
+                    <mat-divider></mat-divider>
+                    <span class="flex text-gray-700 items-center gap-1"><mat-icon>location_on</mat-icon>{{post.addressLine}}</span>
+                </div>
+            </div>
+        </mat-grid-tile>
+    }
+</mat-grid-list>

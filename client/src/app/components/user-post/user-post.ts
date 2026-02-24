@@ -15,7 +15,7 @@ import {MatDividerModule} from '@angular/material/divider';
 
 
 @Component({
-  selector: 'app-post',
+  selector: 'app-user-post',
   standalone: true,
   imports: [
     RouterLink,
@@ -27,10 +27,10 @@ import {MatDividerModule} from '@angular/material/divider';
     MatDividerModule
 
   ],
-  templateUrl: './post.html',
-  styleUrl: './post.css',
+  templateUrl: './user-post.html',
+  styleUrl: './user-post.css',
 })
-export class PostComponent implements OnInit{
+export class UserPostComponent implements OnInit{
 
   posts!: Post[];
   displayedColumns: string[] = [

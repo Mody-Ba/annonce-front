@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PostComponent } from './post';
+import { UserPostComponent } from './user-post';
 
 
 
@@ -8,15 +8,15 @@ import { PostComponent } from './post';
 
 
 describe('PostComponent', () => {
-  let component: PostComponent;
-  let fixture: ComponentFixture<PostComponent>;
+  let component: UserPostComponent;
+  let fixture: ComponentFixture<UserPostComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PostComponent]
+      imports: [UserPostComponent]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PostComponent);
+    fixture = TestBed.createComponent(UserPostComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

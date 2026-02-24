@@ -9,6 +9,7 @@ export interface Post{
     shortDescription: string,
     longDescription: string,
     price: number,
+    images: string[],
     availableDate: Date,
     isActive: boolean,
     views: number,

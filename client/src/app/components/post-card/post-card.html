@@ -1,0 +1,11 @@
+<div class="flex flex-col rounded-md overflow-hidden shadow-md justify-between bg-white w-full h-full">
+    <img class="h-50% object-contain" src="/images/{{post().images[0]}}"/>
+    <div class="flex flex-col shadow-md gap-4 justify-between p-4">
+        <div>
+            <p class="text-blue-950 font-semibold">{{post().title}}</p>
+            <p class="text-blue-950 font-semibold">{{post().price}}<small>$/mois</small></p>
+        </div>
+        <mat-divider></mat-divider>
+        <span class="flex text-gray-700 items-center gap-1"><mat-icon>location_on</mat-icon>{{post().addressLine}}</span>
+    </div>
+</div>
