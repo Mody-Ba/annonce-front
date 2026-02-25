@@ -1,6 +1,6 @@
 <div class="flex gap-6 justify-center flex-wrap">
     @for(post of posts$ | async; track post.id){
-        <div class="overflow-hidden rounded-md shadow-md aspect-3/4 min-w-58 max-w-72 basis-58 grow shrink hover:cursor-pointer hover:scale-102 transition-all hover:shadow-xl">
+        <div [routerLink]="['/post', post.id]" class="overflow-hidden rounded-md shadow-md aspect-3/4 min-w-58 max-w-72 basis-58 grow shrink hover:cursor-pointer hover:scale-102 transition-all hover:shadow-xl">
             <div class="flex flex-col shadow-md justify-between bg-white w-full h-full">
                 <img class="h-1/2 object-fit" src="/images/{{post.images[0]}}"/>
                 <div class="h-1/2 flex flex-col shadow-md gap-4 justify-between p-4">

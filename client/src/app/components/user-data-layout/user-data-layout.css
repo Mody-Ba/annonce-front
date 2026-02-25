@@ -25,3 +25,27 @@
     border-radius: 0;
     background-color: white;
 }
+
+.mat-drawer{
+    width: 250px;
+    transition: all;
+    transition-duration: .3s;
+}
+
+@media (max-width:640px) {
+    .mat-drawer{
+        width: 60px;
+    }
+    .mdc-button{
+        justify-content: center;
+        padding: 0;
+        min-width: 0px;
+    }
+
+    .mat-mdc-button>.mat-icon{
+        margin: 0;
+    }
+    .mdc-button{
+        gap: 0;
+    }
+}

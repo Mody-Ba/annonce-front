@@ -1,3 +1,15 @@
 .mat-toolbar{
     background-color: white;
 }
+
+.mat-drawer{
+    background-color: white;
+}
+
+.mdc-button{
+    min-width: 0px;
+    justify-content: center;
+}
+.mat-mdc-outlined-button>.mat-icon{
+    margin: 0
+}

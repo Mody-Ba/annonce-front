@@ -7,6 +7,7 @@ import { UserDataLayout } from './components/user-data-layout/user-data-layout';
 import { Login } from './components/login/login';
 import { SignIn } from './components/sign-in/sign-in';
 import { MainPage } from './components/main-page/main-page';
+import { DetailPost } from './components/detail-post/detail-post';
 
 
 export const routes: Routes = [
@@ -15,6 +16,7 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       { path: '', component: MainPage },
+      { path: 'post/:idx', component: DetailPost },
       { path: 'users/:idx', component: UserDataLayout, children: [
         { path: '', component: UserPostComponent },
       ]},

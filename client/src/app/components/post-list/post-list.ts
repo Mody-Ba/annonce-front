@@ -6,13 +6,15 @@ import { AsyncPipe } from '@angular/common';
 import { MatDivider } from "@angular/material/divider";
 import { MatIcon } from "@angular/material/icon";
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-post-list',
   imports: [
     AsyncPipe,
     MatDivider,
-    MatIcon
+    MatIcon,
+    RouterLink
 ],
   templateUrl: './post-list.html',
   styleUrl: './post-list.css',
