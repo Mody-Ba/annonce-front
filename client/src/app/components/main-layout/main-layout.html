@@ -1,34 +1,60 @@
 <div class="flex flex-col h-full bg-gray-100">
     <mat-toolbar class="shadow-md flex justify-between top-0 z-10">
         <span class="align-middle">Appartements</span>
-        <div class="flex gap-4">
-            <nav mat-tab-nav-bar [tabPanel]="tabPanel" >
-                <a mat-tab-link
-                    [routerLink]="'./'"
-                    routerLinkActive
-                    [routerLinkActiveOptions]="{ exact: true }"
-                    #rla="routerLinkActive"
-                    [active]="rla.isActive"> Explorer les annonces
-                 </a>
-                 <a mat-tab-link
-                    [routerLink]="'./users/1'"
-                    routerLinkActive
-                    #rla1="routerLinkActive"
-                    [active]="rla1.isActive"> Mes annonces
-                 </a>
-            </nav>
-            <button class="flex align-middle justify-center" routerLink="./login">
-                <div class="flex self-center gap-2 border p-2 px-4 rounded-full hover:cursor-pointer hover:bg-blue-800 hover:text-white hover:border-blue-950">
-                    <p class="text-base">Connexion</p>
-                    <mat-icon>person</mat-icon>
-                </div>
+        <div class="flex gap-4 items-center">
+            <div class="hidden sm:block">
+                <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+                    <a mat-tab-link
+                        [routerLink]="'./'"
+                        routerLinkActive
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        #rla="routerLinkActive"
+                        [active]="rla.isActive"> Explorer les annonces
+                     </a>
+                     <a mat-tab-link
+                        [routerLink]="'./users/1'"
+                        routerLinkActive
+                        #rla1="routerLinkActive"
+                        [active]="rla1.isActive"> Mes annonces
+                     </a>
+                </nav>
+            </div>
+            <button matButton="outlined" class="flex items-center justify-center" routerLink="./login">
+                <p class="text-base hidden sm:block ml-1">Connexion</p>
+                <mat-icon>person</mat-icon>
+            </button>
+            <button class="sm:hidden flex items-center hover:cursor-pointer hover:text-gray-600" (click)="snav.toggle()">
+                <mat-icon>menu</mat-icon>
             </button>
         </div>
     </mat-toolbar>
+    <mat-sidenav-container class="h-full">
+        <mat-sidenav #snav position="end" mode="over">
+            <nav mat-tab-nav-bar [tabPanel]="tabPanel" class="p-5">
+                <div class="flex flex-col w-full">
+                    <a mat-tab-link
+                        [routerLink]="'./'"
+                        routerLinkActive
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        #rla="routerLinkActive"
+                        [active]="rla.isActive"
+                        (click)="snav.close()"> Explorer les annonces
+                    </a>
+                    <a mat-tab-link
+                        [routerLink]="'./users/1'"
+                        routerLinkActive
+                        #rla1="routerLinkActive"
+                        [active]="rla1.isActive"
+                        (click)="snav.close()"> Mes annonces
+                    </a>
+                </div>
+            </nav>
+        </mat-sidenav>
+        <mat-tab-nav-panel #tabPanel class="grow">
+            <div class="h-full">
+                <router-outlet></router-outlet>
+            </div>
+        </mat-tab-nav-panel>
+    </mat-sidenav-container>
     
-    <mat-tab-nav-panel #tabPanel class="grow">
-        <div class="h-full">
-            <router-outlet></router-outlet>
-        </div>
-    </mat-tab-nav-panel>
 </div>

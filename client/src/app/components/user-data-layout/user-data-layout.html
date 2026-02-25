@@ -1,21 +1,21 @@
 <mat-drawer-container class="example-container h-full">
     <mat-drawer mode="side" opened id="drawer">
-        <div class="flex flex-col text-xl pl-2 gap-4 pt-5">
-            <a matButton class="flex gap-2" routerLink="." routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
+        <div class="flex flex-col text-xl pl-2 gap-4 pt-5 pr-2">
+            <a matButton class="flex" routerLink="." routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
                 <mat-icon>list_alt</mat-icon>
-                Mes Annonces
+                <p class="hidden sm:block whitespace-nowrap">Mes Annonces</p>
             </a>
-            <a matButton class="flex gap-2" routerLink="./messages" routerLinkActive="route-active">
+            <a matButton class="flex" routerLink="./messages" routerLinkActive="route-active">
                 <mat-icon>email</mat-icon>
-                Messages
+                <p class="hidden sm:block whitespace-nowrap">Messages</p>
             </a>
-            <a matButton class="flex gap-2" routerLink="./profile" routerLinkActive="route-active">
+            <a matButton class="flex" routerLink="./profile" routerLinkActive="route-active">
                 <mat-icon>person</mat-icon>
-                Profil
+                <p class="hidden sm:block whitespace-nowrap">Profil</p>
             </a>
-            <a matButton class="flex gap-2" routerLink="" routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
+            <a matButton class="flex" routerLink="" routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
                 <mat-icon>person_off</mat-icon>
-                Déconnexion
+                <p class="hidden sm:block whitespace-nowrap">Déconnexion</p>
             </a>
         </div>
     </mat-drawer>
