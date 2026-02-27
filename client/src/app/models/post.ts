@@ -20,5 +20,4 @@ export interface Post{
     countryId: string,
     country?: Country,
     user?: User,
-
 }

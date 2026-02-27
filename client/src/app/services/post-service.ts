@@ -7,7 +7,6 @@ import { Post } from '../models/post';
   providedIn: 'root',
 })
 export class PostService {
-
   constructor(
     private httpClient : HttpClient
   ) {}

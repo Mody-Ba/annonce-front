@@ -11,7 +11,6 @@ export interface MockService{
 
 @Injectable()
 export class MockInterceptor implements HttpInterceptor{
-
     constructor(
         private userMockService: UserMockService,
         private postMockService: PostMockService,
@@ -32,5 +31,4 @@ export class MockInterceptor implements HttpInterceptor{
         
         return next.handle(req);
     }
-
 }

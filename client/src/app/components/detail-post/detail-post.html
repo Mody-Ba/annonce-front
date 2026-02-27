@@ -51,21 +51,16 @@
         <mat-label>Sujet</mat-label>
         <input matInput formControlName="subject" placeholder="Ex: Intéressé par votre annonce">
       </mat-form-field>
-
       <mat-form-field appearance="outline" style="width: 100%;">
         <mat-label>Message</mat-label>
         <textarea matInput formControlName="message" rows="4" placeholder="Bonjour, votre annonce m'intéresse..."></textarea>
       </mat-form-field>
-
       <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">
         Envoyer le message
       </button>
     </form>
-
   </mat-card-content>
-
   <mat-card-actions align="end">
     <button mat-stroked-button routerLink="/">Retour</button>
   </mat-card-actions>
-
 </mat-card>

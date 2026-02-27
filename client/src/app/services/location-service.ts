@@ -7,7 +7,6 @@ import { State } from '../models/state';
   providedIn: 'root',
 })
 export class LocationService {
- 
   constructor(
     private httpClient: HttpClient
   ) {}

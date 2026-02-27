@@ -9,7 +9,6 @@ import { UserMockRepository } from "./userMockRepository";
   providedIn: 'root',
 })
 export class PostMockService implements MockService{
-
     constructor(
         private postMockRepository : PostMockRepository,
         private userMockRepository : UserMockRepository
@@ -40,14 +39,14 @@ export class PostMockService implements MockService{
         });
     }
 
-     getPosts(): HttpResponse<Post[]>{
+    getPosts(): HttpResponse<Post[]>{
         return new HttpResponse({
             status: 200,
             body: this.postMockRepository.getPosts()
         })
     }
 
-     getPost(id: number): HttpResponse<Post>{
+    getPost(id: number): HttpResponse<Post>{
         const post = this.postMockRepository.getPost(id);
 
         if(post){
@@ -83,6 +82,7 @@ export class PostMockService implements MockService{
             status: 404
         });
     }
+
     updatePost(updatedPost: Post) {
         const res = this.postMockRepository.updatePost(updatedPost);
 
@@ -97,6 +97,4 @@ export class PostMockService implements MockService{
                 body: res
         }); 
     }
-
-
 }
