@@ -4,6 +4,7 @@ import { delay, Observable, of } from "rxjs";
 import { UserMockService } from "./userMockService";
 import { PostMockService } from "./postMockService";
 import { LocationMockService } from "./locationMockService";
+import { AuthMockService } from "./authMockService";
 
 export interface MockService{
     handle(req: HttpRequest<any>) : HttpResponse<any>
@@ -15,7 +16,8 @@ export class MockInterceptor implements HttpInterceptor{
     constructor(
         private userMockService: UserMockService,
         private postMockService: PostMockService,
-        private locationMockService: LocationMockService
+        private locationMockService: LocationMockService,
+        private authMockService: AuthMockService
     ) {}
     
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -27,6 +29,8 @@ export class MockInterceptor implements HttpInterceptor{
             res = this.postMockService.handle(req);
         if(req.url.startsWith('api/locations'))
             res = this.locationMockService.handle(req);
+        if(res?.url?.startsWith('api/auth'))
+            res = this.authMockService.handle(req);
         if(res)
             return of(res).pipe(delay(500))
         

@@ -6,7 +6,8 @@ export class UserMockRepository{
     private _users: User[] = [
         {
             id: 1,
-            username: "myName",
+            username: "user",
+            password: "1234",
             email: "email",
             firstName: "fname",
             lastName: "lname",
@@ -24,5 +25,9 @@ export class UserMockRepository{
 
     getUser(id: number): User | undefined{
         return this._users.find(u => u.id == id)
+    }
+
+    getUserId(username: string, password: string) : number | undefined{
+        return this._users.find(u => u.username === username && u.password === password)?.id;
     }
 }
