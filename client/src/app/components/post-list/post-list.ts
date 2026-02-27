@@ -45,5 +45,4 @@ export class PostList implements OnInit{
         this.cols = 4
     });
   }
-  
 }

@@ -9,7 +9,6 @@ import { LocationMockRepository } from "./locationMockRepository";
   providedIn: 'root',
 })
 export class LocationMockService implements MockService{
-
     constructor(
         private locationMockRepository: LocationMockRepository
     ) {}
@@ -56,5 +55,4 @@ export class LocationMockService implements MockService{
             status: 404
         });
     }
-
 }
