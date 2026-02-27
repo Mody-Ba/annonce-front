@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Post } from '../../models/post';
 import { CommonModule } from '@angular/common';
@@ -32,7 +32,8 @@ export class DetailPost implements OnInit {
   constructor(
     private route: ActivatedRoute ,
     private postService: PostService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -46,6 +47,7 @@ export class DetailPost implements OnInit {
     this.postService.getPost(index).subscribe({
       next: (data) => {
         this.post = data;
+        this.cdr.detectChanges();
       },
       error: (err) => console.error("Error fetching post details", err)
     });

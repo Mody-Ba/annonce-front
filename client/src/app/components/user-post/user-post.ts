@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Post } from '../../models/post';
 import {RouterLink, RouterModule} from "@angular/router";
 import { PostService } from '../../services/post-service';
@@ -45,7 +45,10 @@ export class UserPostComponent implements OnInit{
     'actions'
   ];
 
-  constructor(private postService: PostService) {}
+  constructor(
+    private postService: PostService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     const currentUserId = 1;
@@ -53,6 +56,7 @@ export class UserPostComponent implements OnInit{
     this.postService.getUserPosts(currentUserId).subscribe({
       next: (data) => {
         this.posts = data;
+        this.cdr.detectChanges();
       },
       error: (err) => console.error("Error fetching user posts", err)
     });
