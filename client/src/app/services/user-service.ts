@@ -1,20 +1,23 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { User } from '../models/user';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-  constructor(
-    private httpClient: HttpClient
-  ) {}
+  constructor(private httpClient: HttpClient) {}
 
-  getUsers() {
+  getUsers(): Observable<User[]> {
     return this.httpClient.get<User[]>("api/users");
   }
 
-  getUser(id: number){
+  getUser(id: number): Observable<User> {
     return this.httpClient.get<User>(`api/users/${id}`);
+  }
+
+  updateUser(user: User): Observable<User> {
+    return this.httpClient.put<User>(`api/users/${user.id}`, user);
   }
 }
