@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import {UserPostComponent} from './components/user-post/user-post';
 import {EditPost} from './components/edit-post/edit-post';
-import {authGuard} from './guards/auth-guard';
+import {authGuard} from './guards/auth.guard';
 import { MainLayout } from './components/main-layout/main-layout';
 import { UserDataLayout } from './components/user-data-layout/user-data-layout';
 import { Login } from './components/login/login';

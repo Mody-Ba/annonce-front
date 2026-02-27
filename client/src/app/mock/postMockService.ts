@@ -18,11 +18,19 @@ export class PostMockService implements MockService{
     handle(req: HttpRequest<any>): HttpResponse<any> {
         let match;
 
-        if(req.url == "api/posts" && req.method === 'GET')
+        if (req.url == "api/posts" && req.method === 'GET')
             return this.getPosts();
-        if((match = req.url.match(/api\/posts\/(\d+$)/)?.[1]) && req.method === 'GET')
-            return this.getPost(Number(match))
-        if((match = req.url.match(/api\/posts\/user\/(\d+$)/)?.[1]))
+
+        if ((match = req.url.match(/api\/posts\/(\d+$)/)?.[1])) {
+            if (req.method === 'GET') {
+                return this.getPost(Number(match));
+            } 
+            if (req.method === 'PUT') {
+                return this.updatePost(req.body); 
+            }
+        }
+
+        if ((match = req.url.match(/api\/posts\/user\/(\d+$)/)?.[1]))
             return this.getUserPost(Number(match));
 
         return new HttpResponse({

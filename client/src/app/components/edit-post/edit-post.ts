@@ -1,10 +1,9 @@
-import {Component, OnInit} from '@angular/core';
-import {PostMockService} from '../../mock/postMockService';
-import {Post} from '../../models/post';
-import {ActivatedRoute, Router, RouterLink} from '@angular/router';
-import {HttpResponse} from '@angular/common/http';
-import {FormArray, FormBuilder, FormControl, ReactiveFormsModule} from '@angular/forms';
-import {FormGroup} from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { PostService } from '../../services/post-service';
+import { Post } from '../../models/post';
+import { ActivatedRoute, Router} from '@angular/router';
+import { FormArray, FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,90 +28,70 @@ import { CommonModule } from '@angular/common';
   styleUrl: './edit-post.css',
 })
 export class EditPost implements OnInit{
-
   postEdit!:Post;
   postForm!:FormGroup
 
-  constructor(private route :ActivatedRoute, private postMockService:PostMockService
-              ,private fb:FormBuilder,private router:Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private postService: PostService,
+    private fb: FormBuilder,
+    private router: Router
+  ) {}
 
-  ngOnInit():void {
-    this.route.paramMap.subscribe(params=>{
-      const id  =Number(params.get('idx'));
-      const reponse: HttpResponse<Post> = this.postMockService.getPost(id);
-      this.postEdit=reponse.body!
+  ngOnInit(): void {
+    this.initForm();
 
+    this.route.paramMap.subscribe(params => {
+      const id = Number(params.get('idx'));
+      
+      this.postService.getPost(id).subscribe({
+        next: (post) => {
+          this.postEdit = post;
+          this.postForm.patchValue(post); // Fill form with data
 
-        this.postForm = this.fb.group({
-          title: [''],
-          shortDescription: [''],
-          longDescription: [''],
-          price: [0],
-          city: [''],
-          addressLine: [''],
-          availableDate: [''],
-          isActive: [''],
-          views:[''],
+          const phones = post.user?.phoneNumbers ?? [];
+          const formArray = this.phoneNumbers;
+          formArray.clear(); 
 
-          state:this.fb.group ({
-            id: [''],
-            countryId: [''],
-            name: ['']
-          }),
+          if (phones.length > 0) {
+            phones.forEach(p => formArray.push(this.fb.control(p)));
+          } else {
+            formArray.push(this.fb.control('')); // At least one empty input
+          }
+        },
+        error: (err) => console.error("Error fetching post for edit", err)
+      });
+    });
+  }
 
-          country: this.fb.group({
-            id: [''],
-            name: ['']
-          }),
-
-          user: this.fb.group({
-            id: [''],
-            username: [''],
-            email:[''],
-            firstName:[''],
-            lastName: [''],
-            addressLine:[''],
-            phoneNumbers:this.fb.array([
-              this.fb.control('')
-            ]),
-            city: [''],
-            stateId: [''],
-            countryId: ['']
-          })
-
-        });
-      this.postForm.patchValue(this.postEdit);
-      //this.postForm.get('title')?.setValue('Appartement a louer au centre');
-
-      const phones = this.postEdit?.user?.phoneNumbers ?? [];
-
-      if (phones && phones.length) {
-        const formArray = this.phoneNumbers;
-        formArray.clear(); // on vide d'abord
-
-        phones.forEach(p => {
-          formArray.push(this.fb.control(p));
-        });
-
-
-      }}
-
-    )
+  initForm(): void {
+    this.postForm = this.fb.group({
+      title: [''], shortDescription: [''], longDescription: [''],
+      price: [0], city: [''], addressLine: [''], availableDate: [''],
+      isActive: [''], views: [''],
+      state: this.fb.group({ id: [''], countryId: [''], name: [''] }),
+      country: this.fb.group({ id: [''], name: [''] }),
+      user: this.fb.group({
+        id: [''], username: [''], email: [''], firstName: [''], lastName: [''],
+        addressLine: [''], phoneNumbers: this.fb.array([]), city: [''],
+        stateId: [''], countryId: ['']
+      })
+    });
   }
 
   save(): void {
-
     const updatedPost: Post = {
       ...this.postEdit,
       ...this.postForm.value
     };
 
-    this.postMockService.updatePost(updatedPost);
-
-    this.router.navigate(['/']);
-
+    this.postService.updatePost(updatedPost).subscribe({
+      next: () => {
+        this.router.navigate(['/users/1']);
+      },
+      error: (err) => console.error("Error updating post", err)
+    });
   }
-
 
   //fonction pour acceder au formulaire
   get phoneNumbers(): FormArray {
@@ -122,6 +101,4 @@ export class EditPost implements OnInit{
   addPhone() {
     this.phoneNumbers.push(this.fb.control(''));
   }
-
-
 }

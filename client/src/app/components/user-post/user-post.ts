@@ -1,18 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Post } from '../../models/post';
 import {RouterLink, RouterModule} from "@angular/router";
-import {PostMockService} from '../../mock/postMockService';
-import {HttpResponse} from '@angular/common/http';
+import { PostService } from '../../services/post-service';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import {CommonModule} from '@angular/common';
 import {MatDividerModule} from '@angular/material/divider';
-
-
-
-
-
 
 @Component({
   selector: 'app-user-post',
@@ -32,7 +26,7 @@ import {MatDividerModule} from '@angular/material/divider';
 })
 export class UserPostComponent implements OnInit{
 
-  posts!: Post[];
+  posts: Post[] = [];
   displayedColumns: string[] = [
     'id',
     'userId',
@@ -51,17 +45,20 @@ export class UserPostComponent implements OnInit{
     'actions'
   ];
 
-
   constructor(
-    private postMockService:PostMockService) {}
+    private postService: PostService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
-    ngOnInit(): void {
-      const response = this.postMockService.getPosts();
-      this.posts = response.body!
-
-
-
-    }
-
-
+  ngOnInit(): void {
+    const currentUserId = 1;
+    
+    this.postService.getUserPosts(currentUserId).subscribe({
+      next: (data) => {
+        this.posts = data;
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error("Error fetching user posts", err)
+    });
+  }
 }
