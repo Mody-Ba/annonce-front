@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Post } from '../../models/post';
 import { CommonModule } from '@angular/common';
-import {PostMockService} from '../../mock/postMockService';
-import {HttpResponse} from '@angular/common/http';
+import { PostService } from '../../services/post-service';
 import {MatCardModule} from '@angular/material/card';
 import {MatButtonModule} from '@angular/material/button';
 import {MatDividerModule} from '@angular/material/divider';
@@ -18,18 +17,21 @@ import {MatDividerModule} from '@angular/material/divider';
 })
 export class DetailPost implements OnInit {
 
-  post!: Post;
+  post?: Post;
 
-  constructor(private route: ActivatedRoute ,
-  private postMockService:PostMockService ) {}
+  constructor(
+    private route: ActivatedRoute ,
+    private postService: PostService
+  ) {}
 
   ngOnInit(): void {
-
     const index = Number(this.route.snapshot.paramMap.get('idx'));
-    const reponse = this.postMockService.getPost(index)
-    this.post=reponse.body!;
-
-
+    
+    this.postService.getPost(index).subscribe({
+      next: (data) => {
+        this.post = data;
+      },
+      error: (err) => console.error("Error fetching post details", err)
+    });
   }
-
 }
