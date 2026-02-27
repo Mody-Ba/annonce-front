@@ -7,7 +7,7 @@ export class UserMockRepository{
         {
             id: 1,
             username: "myName",
-            email: "email",
+            email: "email@test.com",
             firstName: "fname",
             lastName: "lname",
             phoneNumbers: ["911"],
@@ -18,11 +18,30 @@ export class UserMockRepository{
         }
     ]
 
+    constructor() {
+        const savedUsers = localStorage.getItem('mock_users');
+        if (savedUsers) {
+            this._users = JSON.parse(savedUsers);
+        }
+    }
+
     getUsers() : User[]{
         return this._users;
     }
 
     getUser(id: number): User | undefined{
         return this._users.find(u => u.id == id)
+    }
+
+    updateUser(updatedUser: User): User | undefined {
+        const index = this._users.findIndex(u => u.id === updatedUser.id);
+        if (index !== -1) {
+            this._users[index] = updatedUser;
+            
+            localStorage.setItem('mock_users', JSON.stringify(this._users));
+            
+            return this._users[index];
+        }
+        return undefined;
     }
 }
