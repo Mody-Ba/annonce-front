@@ -27,7 +27,7 @@ export class UserMockRepository{
         return this._users.find(u => u.id == id)
     }
 
-    getUserId(username: string, password: string) : number | undefined{
-        return this._users.find(u => u.username === username && u.password === password)?.id;
+    getUserFromUsernamePassword(username: string, password: string) : User | undefined{
+        return this._users.find(u => u.username === username && u.password === password);
     }
 }

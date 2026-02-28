@@ -2,11 +2,12 @@ import { HttpRequest, HttpResponse } from "@angular/common/http";
 import { MockService } from "./mockInterceptor";
 import { UserLogin } from "../models/user-login";
 import { UserMockRepository } from "./userMockRepository";
-import * as jwt from 'jsonwebtoken';
-import { errorContext } from "rxjs/internal/util/errorContext";
+import { Injectable } from "@angular/core";
 
+@Injectable({
+    providedIn: 'root'
+})
 export class AuthMockService implements MockService{
-
     constructor(
         private userMockRepository : UserMockRepository
     ) {}
@@ -23,19 +24,12 @@ export class AuthMockService implements MockService{
     }
  
     private login(userLogin: UserLogin) : HttpResponse<any>{
-        const id = this.userMockRepository.getUserId(userLogin.username, userLogin.password);
-        if(id){
-            const token = jwt.sign({}, 'shhhhh', {
-                algorithm: "RS256",
-                expiresIn: "1h",
-                subject: String(id)
-            });
-
+        const user = this.userMockRepository.getUserFromUsernamePassword(userLogin.username, userLogin.password);
+        if(user){
             return new HttpResponse({
                 status: 200,
                 body: {
-                    token: token,
-                    expiresId: 3600
+                    user: user,
                 }
             });
         }
@@ -43,7 +37,7 @@ export class AuthMockService implements MockService{
         return new HttpResponse({
             status: 401,
             responseType: "error",
-            body: "User nnot found"
+            body: "Invalid Auth"
         });
     }
 }

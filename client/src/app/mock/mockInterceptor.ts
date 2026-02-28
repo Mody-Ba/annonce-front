@@ -29,7 +29,7 @@ export class MockInterceptor implements HttpInterceptor{
             res = this.postMockService.handle(req);
         if(req.url.startsWith('api/locations'))
             res = this.locationMockService.handle(req);
-        if(res?.url?.startsWith('api/auth'))
+        if(req.url.startsWith('api/auth'))
             res = this.authMockService.handle(req);
         if(res)
             return of(res).pipe(delay(500))

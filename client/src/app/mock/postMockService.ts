@@ -20,6 +20,8 @@ export class PostMockService implements MockService{
 
         if(req.url == "api/posts" && req.method === 'GET')
             return this.getPosts();
+        if(req.url == "api/posts" && req.method === 'PUT')
+            return this.updatePost(req.body as Post);
         if((match = req.url.match(/api\/posts\/(\d+$)/)?.[1]) && req.method === 'GET')
             return this.getPost(Number(match))
         if((match = req.url.match(/api\/posts\/user\/(\d+$)/)?.[1]))
@@ -32,14 +34,14 @@ export class PostMockService implements MockService{
         });
     }
 
-     getPosts(): HttpResponse<Post[]>{
+    private getPosts(): HttpResponse<Post[]>{
         return new HttpResponse({
             status: 200,
             body: this.postMockRepository.getPosts()
         })
     }
 
-     getPost(id: number): HttpResponse<Post>{
+    private getPost(id: number): HttpResponse<Post>{
         const post = this.postMockRepository.getPost(id);
 
         if(post){

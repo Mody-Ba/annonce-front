@@ -22,4 +22,8 @@ export class PostService {
   getUserPosts(userId: number){
     return this.httpClient.get<Post[]>(`api/posts/user/${userId}`);
   }
+
+  updatePost(post: Post){
+    return this.httpClient.put('api/posts', post);
+  }
 }
