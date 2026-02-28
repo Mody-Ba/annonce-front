@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Post } from '../../models/post';
 import { CommonModule } from '@angular/common';
@@ -10,6 +10,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Observable } from 'rxjs';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-post-detail',
@@ -27,9 +28,11 @@ import { Observable } from 'rxjs';
   templateUrl: './detail-post.html'
 })
 export class DetailPost implements OnInit {
+  private authService: AuthService = inject(AuthService);
+  readonly isAuthenticated = this.authService.isAuthenticated;
+  
   post$: Observable<Post> | undefined;
   contactForm!: FormGroup;
-  isLoggedIn: boolean = false;
 
   constructor(
     private route: ActivatedRoute ,
@@ -38,7 +41,6 @@ export class DetailPost implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     this.contactForm = this.fb.group({
       subject: ['', Validators.required],
       message: ['', Validators.required]

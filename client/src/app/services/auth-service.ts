@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { UserLogin } from '../models/user-login';
 import { User } from '../models/user';
 import { catchError, of, tap } from 'rxjs';
@@ -14,6 +14,12 @@ export class AuthService {
   constructor(
     private httpClient: HttpClient
   ) {}
+
+  readonly isAuthenticated = computed(() => !!this._user());
+
+  logout() {
+    this._user.set(null);
+  }
 
   authenticate(userLogin: UserLogin){
     return this.httpClient.post<User>("api/auth/login", userLogin).pipe(

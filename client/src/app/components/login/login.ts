@@ -5,6 +5,8 @@ import { MatInput } from '@angular/material/input';
 import { MatIcon } from "@angular/material/icon";
 import { Router, RouterLink } from "@angular/router";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth-service';
+import { form } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-login',
@@ -22,6 +24,12 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './login.css',
 })
 export class Login {
+  
+  constructor(
+    private router: Router,
+    private authService: AuthService
+  ) {}
+  
   private _loginForm: FormGroup = new FormGroup({
     username: new FormControl(null, [
       Validators.required,
@@ -35,15 +43,25 @@ export class Login {
     return this._loginForm;
   }
 
-  constructor(private router: Router) {}
 
   onLogin() {
     if (this._loginForm.valid) {
       console.log("Simulating login for Jalon I with:", this._loginForm.value);
       
-      localStorage.setItem('isLoggedIn', 'true');
+      this.authService.authenticate({
+        username: this._loginForm.value.username,
+        password: this._loginForm.value.password
+      }).subscribe({
+        next: (response) => {
+          if(response){
+            this.router.navigate(['/users/1']);
+          }else{
+            this._loginForm.setErrors({ invalidCredentials: true });
+          }
+        },
+        error: (error) => console.error("Authentication failed:", error)
+      });
 
-      this.router.navigate(['/users/1']);
     }
   }
 }

@@ -40,7 +40,7 @@
       <mat-divider style="margin: 20px 0;"></mat-divider>
       <h3>Contacter l'annonceur</h3>
       
-      @if (isLoggedIn) {
+      @if (isAuthenticated()) {
         <form [formGroup]="contactForm" (ngSubmit)="sendMessage()" style="display: flex; flex-direction: column; gap: 10px;">
           <mat-form-field appearance="outline" style="width: 100%;">
             <mat-label>Sujet</mat-label>

@@ -6,8 +6,8 @@ export class UserMockRepository{
     private _users: User[] = [
         {
             id: 1,
-            username: "myName",
-            password: "myPassword",
+            username: "user",
+            password: "1234",
             email: "email@test.com",
             firstName: "fname",
             lastName: "lname",

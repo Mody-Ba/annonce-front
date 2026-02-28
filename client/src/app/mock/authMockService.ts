@@ -3,6 +3,7 @@ import { MockService } from "./mockInterceptor";
 import { UserLogin } from "../models/user-login";
 import { UserMockRepository } from "./userMockRepository";
 import { Injectable } from "@angular/core";
+import { User } from "../models/user";
 
 @Injectable({
     providedIn: 'root'
@@ -23,21 +24,18 @@ export class AuthMockService implements MockService{
         });
     }
  
-    private login(userLogin: UserLogin) : HttpResponse<any>{
+    private login(userLogin: UserLogin) : HttpResponse<User>{
         const user = this.userMockRepository.getUserFromUsernamePassword(userLogin.username, userLogin.password);
         if(user){
             return new HttpResponse({
                 status: 200,
-                body: {
-                    user: user,
-                }
+                body: user,
             });
         }
 
         return new HttpResponse({
             status: 401,
             responseType: "error",
-            body: "Invalid Auth"
         });
     }
 }
