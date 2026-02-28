@@ -35,6 +35,7 @@ export class MessageMockRepository {
 
     addMessage(message: Message): void {
         this._messages.push(message);
+        console.log(this._messages);
     }
 
     getMessagesForPost(postId: number): Message[] {
