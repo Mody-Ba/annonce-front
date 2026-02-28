@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { DetailPost } from './detail-post';
 
 describe('DetailPost', () => {

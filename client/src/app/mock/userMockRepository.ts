@@ -6,9 +6,9 @@ export class UserMockRepository{
     private _users: User[] = [
         {
             id: 1,
-            username: "user",
-            password: "1234",
-            email: "email",
+            username: "myName",
+            password: "myPassword",
+            email: "email@test.com",
             firstName: "fname",
             lastName: "lname",
             phoneNumbers: ["911"],
@@ -18,6 +18,13 @@ export class UserMockRepository{
             countryId: "CA"
         }
     ]
+
+    constructor() {
+        const savedUsers = localStorage.getItem('mock_users');
+        if (savedUsers) {
+            this._users = JSON.parse(savedUsers);
+        }
+    }
 
     getUsers() : User[]{
         return this._users;
@@ -29,5 +36,28 @@ export class UserMockRepository{
 
     getUserFromUsernamePassword(username: string, password: string) : User | undefined{
         return this._users.find(u => u.username === username && u.password === password);
+    }
+    
+    createUser(user: User): User {
+        const nextId = this._users.length > 0 ? Math.max(...this._users.map(u => u.id)) + 1 : 1;
+        user.id = nextId;
+        
+        this._users.push(user);
+        
+        localStorage.setItem('mock_users', JSON.stringify(this._users));
+        
+        return user;
+    }
+
+    updateUser(updatedUser: User): User | undefined {
+        const index = this._users.findIndex(u => u.id === updatedUser.id);
+        if (index !== -1) {
+            this._users[index] = updatedUser;
+            
+            localStorage.setItem('mock_users', JSON.stringify(this._users));
+            
+            return this._users[index];
+        }
+        return undefined;
     }
 }

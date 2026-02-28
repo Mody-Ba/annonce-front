@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   templateUrl: './country.html',
   styleUrl: './country.css',
 })
-export class Country {
-
-}
+export class Country {}

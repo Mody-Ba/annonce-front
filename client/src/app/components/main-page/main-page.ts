@@ -7,6 +7,4 @@ import { PostList } from "../post-list/post-list";
   templateUrl: './main-page.html',
   styleUrl: './main-page.css',
 })
-export class MainPage {
-
-}
+export class MainPage {}

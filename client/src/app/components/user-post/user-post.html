@@ -1,11 +1,10 @@
 <mat-card class="main-card">
 
   <mat-card-title class="card-title">
-    Liste des Posts
+    Liste des posts
   </mat-card-title>
 
   <mat-divider></mat-divider>
-
   @if(posts$ | async; as posts){
     <div class="table-container">
   
@@ -126,7 +125,6 @@
           </td>
         </ng-container>
       </table>
-  
     </div>
   }
 </mat-card>

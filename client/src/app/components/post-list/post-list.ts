@@ -30,5 +30,4 @@ export class PostList implements OnInit{
   ngOnInit(): void {
     this.posts$ = this.postService.getPosts()
   }
-  
 }

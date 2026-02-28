@@ -1,20 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Post } from '../../models/post';
-import {ActivatedRoute, RouterLink, RouterModule} from "@angular/router";
-import {PostMockService} from '../../mock/postMockService';
-import {HttpResponse} from '@angular/common/http';
+import { ActivatedRoute, RouterLink, RouterModule } from "@angular/router";
+import { PostService } from '../../services/post-service';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import {CommonModule} from '@angular/common';
-import {MatDividerModule} from '@angular/material/divider';
-import { PostService } from '../../services/post-service';
+import { CommonModule } from '@angular/common';
+import { MatDividerModule } from '@angular/material/divider';
 import { Observable } from 'rxjs';
-
-
-
-
-
 
 @Component({
   selector: 'app-user-post',
@@ -33,7 +26,6 @@ import { Observable } from 'rxjs';
   styleUrl: './user-post.css',
 })
 export class UserPostComponent implements OnInit{
-
   posts$: Observable<Post[]> | undefined;
   displayedColumns: string[] = [
     'id',
@@ -53,18 +45,15 @@ export class UserPostComponent implements OnInit{
     'actions'
   ];
 
-
   constructor(
-    private postService:PostService,
+    private postService: PostService,
     private route: ActivatedRoute
   ) {}
 
-    ngOnInit(): void {
-      this.route.paramMap.subscribe(params => {
-        let idx = params.get('idx');
-        this.posts$ = this.postService.getUserPosts(Number(idx));
-      })
-    }
-
-
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      const id = Number(params.get('idx'));
+      this.posts$ = this.postService.getUserPosts(id);
+    });
+  }
 }

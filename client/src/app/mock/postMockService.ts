@@ -9,7 +9,6 @@ import { UserMockRepository } from "./userMockRepository";
   providedIn: 'root',
 })
 export class PostMockService implements MockService{
-
     constructor(
         private postMockRepository : PostMockRepository,
         private userMockRepository : UserMockRepository
@@ -18,13 +17,19 @@ export class PostMockService implements MockService{
     handle(req: HttpRequest<any>): HttpResponse<any> {
         let match;
 
-        if(req.url == "api/posts" && req.method === 'GET')
+        if (req.url == "api/posts" && req.method === 'GET')
             return this.getPosts();
-        if(req.url == "api/posts" && req.method === 'PUT')
-            return this.updatePost(req.body as Post);
-        if((match = req.url.match(/api\/posts\/(\d+$)/)?.[1]) && req.method === 'GET')
-            return this.getPost(Number(match))
-        if((match = req.url.match(/api\/posts\/user\/(\d+$)/)?.[1]))
+
+        if ((match = req.url.match(/api\/posts\/(\d+$)/)?.[1])) {
+            if (req.method === 'GET') {
+                return this.getPost(Number(match));
+            } 
+            if (req.method === 'PUT') {
+                return this.updatePost(req.body); 
+            }
+        }
+
+        if ((match = req.url.match(/api\/posts\/user\/(\d+$)/)?.[1]))
             return this.getUserPost(Number(match));
 
         return new HttpResponse({
@@ -77,7 +82,8 @@ export class PostMockService implements MockService{
             status: 404
         });
     }
-    updatePost(updatedPost: Post) {
+
+    private updatePost(updatedPost: Post) {
         const res = this.postMockRepository.updatePost(updatedPost);
 
         if(!res){
@@ -91,6 +97,4 @@ export class PostMockService implements MockService{
                 body: res
         }); 
     }
-
-
 }

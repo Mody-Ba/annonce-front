@@ -1,0 +1,76 @@
+<div class="max-w-3xl mx-auto my-10 p-8 bg-white rounded-xl shadow-md">
+    <h2 class="text-3xl font-bold text-center mb-6">Mon Profil</h2>
+  
+    <form [formGroup]="userForm" (ngSubmit)="saveProfile()" class="flex flex-col gap-4">
+      
+      <div class="flex gap-4">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Prénom</mat-label>
+          <input matInput formControlName="firstName">
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Nom</mat-label>
+          <input matInput formControlName="lastName">
+        </mat-form-field>
+      </div>
+  
+      <div class="flex gap-4">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Nom d'utilisateur</mat-label>
+          <input matInput formControlName="username">
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>E-mail</mat-label>
+          <input matInput formControlName="email" type="email">
+        </mat-form-field>
+      </div>
+  
+      <div class="p-4 border border-gray-200 rounded-md">
+        <h3 class="text-lg font-semibold mb-2">Téléphones</h3>
+        <div formArrayName="phoneNumbers">
+          <div *ngFor="let phone of phoneNumbers.controls; let i = index" class="flex gap-2 items-center">
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Numéro {{ i + 1 }}</mat-label>
+              <input matInput [formControlName]="i">
+            </mat-form-field>
+            <button mat-icon-button color="warn" type="button" (click)="removePhone(i)" [disabled]="phoneNumbers.length === 1">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+        <button mat-button color="primary" type="button" (click)="addPhone()">
+          <mat-icon>add</mat-icon> Ajouter un numéro
+        </button>
+      </div>
+  
+      <h3 class="text-lg font-semibold mt-4">Adresse Personnelle</h3>
+      
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Adresse</mat-label>
+        <input matInput formControlName="addressLine">
+      </mat-form-field>
+  
+      <div class="flex gap-4">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Ville</mat-label>
+          <input matInput formControlName="city">
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Province / État (ID)</mat-label>
+          <input matInput formControlName="stateId">
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Pays (ID)</mat-label>
+          <input matInput formControlName="countryId">
+        </mat-form-field>
+      </div>
+  
+      <button mat-flat-button color="primary" type="submit" class="mt-4 py-6 text-lg">
+        Enregistrer les modifications
+      </button>
+    </form>
+  </div>

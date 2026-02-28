@@ -1,12 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserPostComponent } from './user-post';
 
-
-
-
-
-
-
 describe('PostComponent', () => {
   let component: UserPostComponent;
   let fixture: ComponentFixture<UserPostComponent>;
@@ -25,4 +19,3 @@ describe('PostComponent', () => {
     expect(component).toBeTruthy();
   });
 });
-
