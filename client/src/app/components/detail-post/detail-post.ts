@@ -11,6 +11,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Observable } from 'rxjs';
 import { AuthService } from '../../services/auth-service';
+import { Message } from '../../models/message';
+import { MessageService } from '../../services/message-service';
 
 @Component({
   selector: 'app-post-detail',
@@ -37,7 +39,8 @@ export class DetailPost implements OnInit {
   constructor(
     private route: ActivatedRoute ,
     private postService: PostService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private messageService: MessageService
   ) {}
 
   ngOnInit(): void {
@@ -53,9 +56,19 @@ export class DetailPost implements OnInit {
   }
   sendMessage() {
     if (this.contactForm.valid) {
-      console.log("Mock Sending Message to Advertiser:", this.contactForm.value);
+
+      const newMessage: Message = {
+        senderId: this.authService.user()!.id,
+        message: this.contactForm.value.message,
+        sentDate: new Date(),
+        read: false,
+        postId: Number(this.route.snapshot.paramMap.get('idx'))
+      };
+
+      this.messageService.sendMessage(newMessage);
+
       this.contactForm.reset();
-      alert("Message envoyé à l'annonceur !"); 
+      alert("Message envoyé !");
     }
   }
 }

@@ -4,6 +4,7 @@ import { HttpRequest, HttpResponse } from "@angular/common/http";
 import { Post } from "../models/post";
 import { PostMockRepository } from "./postMockRepository";
 import { UserMockRepository } from "./userMockRepository";
+import { MessageMockRepository } from "./messageMockRepository";
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +12,7 @@ import { UserMockRepository } from "./userMockRepository";
 export class PostMockService implements MockService{
     constructor(
         private postMockRepository : PostMockRepository,
-        private userMockRepository : UserMockRepository
+        private userMockRepository : UserMockRepository,
     ) {}
 
     handle(req: HttpRequest<any>): HttpResponse<any> {

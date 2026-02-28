@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>Messages reçus</h2>
+
+  @for (msg of messages$ | async; track msg.id) {
+
+    <div class="message-card" [class.unread]="!msg.read">
+
+      <div class="header">
+        <strong>{{ msg.sender?.firstName }} {{ msg.sender?.lastName }}</strong>
+        <span>{{ msg.sentDate }}</span>
+      </div>
+
+      <div class="email">
+        {{ msg.sender?.email }}
+      </div>
+
+      <div class="content">
+        {{ msg.message }}
+      </div>
+
+      @if (!msg.read) {
+        <button (click)="markAsRead(msg)">
+          Marquer comme lu
+        </button>
+      }
+
+    </div>
+
+  }
+
+</div>

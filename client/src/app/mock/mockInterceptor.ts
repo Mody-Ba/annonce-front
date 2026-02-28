@@ -5,6 +5,7 @@ import { UserMockService } from "./userMockService";
 import { PostMockService } from "./postMockService";
 import { LocationMockService } from "./locationMockService";
 import { AuthMockService } from "./authMockService";
+import { MessageMockService } from "./messageMockService";
 
 export interface MockService{
     handle(req: HttpRequest<any>) : HttpResponse<any>
@@ -16,7 +17,8 @@ export class MockInterceptor implements HttpInterceptor{
         private userMockService: UserMockService,
         private postMockService: PostMockService,
         private locationMockService: LocationMockService,
-        private authMockService: AuthMockService
+        private authMockService: AuthMockService,
+        private messageMockService: MessageMockService
     ) {}
     
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -30,6 +32,8 @@ export class MockInterceptor implements HttpInterceptor{
             res = this.locationMockService.handle(req);
         if(req.url.startsWith('api/auth'))
             res = this.authMockService.handle(req);
+        if(req.url.startsWith('api/messages'))
+            res = this.messageMockService.handle(req);
         if(res)
             return of(res).pipe(delay(500))
         
