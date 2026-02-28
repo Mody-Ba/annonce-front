@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>Messages reçus</h2>
+
+  @for (msg of messages(); track msg.id) {
+
+    <div class="message-card" [class.unread]="!msg.read">
+
+      <div class="header">
+        <strong>{{ msg.senderName }}</strong>
+        <span>{{ msg.date }}</span>
+      </div>
+
+      <div class="email">
+        {{ msg.senderEmail }}
+      </div>
+
+      <div class="content">
+        {{ msg.content }}
+      </div>
+
+      @if (!msg.read) {
+        <button (click)="markAsRead(msg.id)">
+          Marquer comme lu
+        </button>
+      }
+
+    </div>
+
+  }
+
+  <div class="send-box">
+    <textarea
+      [(ngModel)]="newMessage"
+      placeholder="Écrire un message..."
+      rows="3">
+    </textarea>
+
+    <button (click)="sendMessage()">
+      Envoyer
+    </button>
+  </div>
+
+</div>

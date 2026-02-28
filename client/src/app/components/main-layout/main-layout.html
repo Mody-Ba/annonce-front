@@ -47,6 +47,16 @@
                         [active]="rla1.isActive"
                         (click)="snav.close()"> Mes annonces
                     </a>
+
+                  <a mat-tab-link
+                     routerLink="messages"
+                     routerLinkActive
+                     #rla="routerLinkActive"
+                     [active]="rla.isActive"
+                     (click)="snav.close()">
+                    Messages
+                  </a>
+
                 </div>
             </nav>
         </mat-sidenav>
@@ -56,5 +66,5 @@
             </div>
         </mat-tab-nav-panel>
     </mat-sidenav-container>
-    
+
 </div>

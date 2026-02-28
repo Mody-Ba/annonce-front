@@ -9,6 +9,8 @@ import {MatDividerModule} from '@angular/material/divider';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MessageService } from '../../services/message.service';
+import { Message } from '../../models/message.model';
 
 @Component({
   selector: 'app-post-detail',
@@ -33,7 +35,8 @@ export class DetailPost implements OnInit {
     private route: ActivatedRoute ,
     private postService: PostService,
     private fb: FormBuilder,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+  private messageService: MessageService
   ) {}
 
   ngOnInit(): void {
@@ -43,7 +46,7 @@ export class DetailPost implements OnInit {
     });
 
     const index = Number(this.route.snapshot.paramMap.get('idx'));
-    
+
     this.postService.getPost(index).subscribe({
       next: (data) => {
         this.post = data;
@@ -54,9 +57,20 @@ export class DetailPost implements OnInit {
   }
   sendMessage() {
     if (this.contactForm.valid) {
-      console.log("Mock Sending Message to Advertiser:", this.contactForm.value);
+
+      const newMessage: Message = {
+        id: Date.now(),
+        senderName: 'Moi',
+        senderEmail: 'moi@email.com',
+        content: this.contactForm.value.message,
+        date: new Date().toLocaleDateString(),
+        read: false
+      };
+
+      this.messageService.addMessage(newMessage);
+
       this.contactForm.reset();
-      alert("Message envoyé à l'annonceur !"); 
+      alert("Message envoyé !");
     }
   }
 }
