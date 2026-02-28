@@ -5,7 +5,6 @@ import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MatDivider } from "@angular/material/divider";
 import { MatIcon } from "@angular/material/icon";
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { RouterLink } from "@angular/router";
 
 @Component({
@@ -25,24 +24,10 @@ export class PostList implements OnInit{
   posts$: Observable<Post[]> | undefined;
   
   constructor(
-    private postService : PostService,
-    private breakPointObserver : BreakpointObserver
+    private postService : PostService
   ) {}
 
   ngOnInit(): void {
     this.posts$ = this.postService.getPosts()
-
-    this.breakPointObserver.observe([
-      Breakpoints.Small,
-      Breakpoints.Medium,
-      Breakpoints.Large,
-    ]).subscribe(result => {
-      if(result.breakpoints[Breakpoints.Small])
-        this.cols = 2;
-      else if(result.breakpoints[Breakpoints.Medium])
-        this.cols = 3;
-      else if(result.breakpoints[Breakpoints.Large])
-        this.cols = 4
-    });
   }
 }

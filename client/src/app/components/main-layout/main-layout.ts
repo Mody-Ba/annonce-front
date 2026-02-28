@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -7,6 +7,7 @@ import { RouterModule, RouterOutlet } from '@angular/router';
 import { MatSidenavContainer, MatSidenav } from "@angular/material/sidenav";
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { filter } from 'rxjs';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   standalone: true,
@@ -27,15 +28,12 @@ import { filter } from 'rxjs';
 export class MainLayout implements OnInit{
   @ViewChild(MatSidenav) sidenav!: MatSidenav
 
-  constructor(private breakpointObserver: BreakpointObserver) {}
+  private authService: AuthService = inject(AuthService);
+  readonly isAuthenticated = this.authService.isAuthenticated;
 
-  get isLoggedIn(): boolean {
-    return localStorage.getItem('isLoggedIn') === 'true';
-  }
-
-  logout(): void {
-    localStorage.removeItem('isLoggedIn');
-  }
+  constructor(
+    private breakpointObserver: BreakpointObserver
+  ) {}
   
   ngOnInit(): void {
     this.breakpointObserver.observe(['(max-width:640px)'])
@@ -46,5 +44,7 @@ export class MainLayout implements OnInit{
       })
   }
 
-
+  logout(){
+    this.authService.logout();
+  }
 }

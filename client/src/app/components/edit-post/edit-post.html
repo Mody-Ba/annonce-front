@@ -89,19 +89,6 @@
       <mat-label>Email</mat-label>
       <input matInput formControlName="email">
     </mat-form-field>
-
-    <!-- PHONE NUMBERS -->
-    <div formArrayName="phoneNumbers">
-      <div *ngFor="let phone of phoneNumbers.controls; let i = index">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Phone {{ i + 1 }}</mat-label>
-          <input matInput [formControlName]="i">
-        </mat-form-field>
-      </div>
-      <button mat-raised-button type="button" (click)="addPhone()">
-        Ajouter numéro
-      </button>
-    </div>
   </div>
   <button mat-raised-button color="primary"  (click)="save()">
     Save

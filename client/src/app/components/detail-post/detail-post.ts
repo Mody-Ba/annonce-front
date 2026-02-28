@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Post } from '../../models/post';
 import { CommonModule } from '@angular/common';
@@ -9,6 +9,10 @@ import {MatDividerModule} from '@angular/material/divider';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { Observable } from 'rxjs';
+import { AuthService } from '../../services/auth-service';
+import { Message } from '../../models/message';
+import { MessageService } from '../../services/message-service';
 
 @Component({
   selector: 'app-post-detail',
@@ -26,39 +30,45 @@ import { MatInputModule } from '@angular/material/input';
   templateUrl: './detail-post.html'
 })
 export class DetailPost implements OnInit {
-  post?: Post;
+  private authService: AuthService = inject(AuthService);
+  readonly isAuthenticated = this.authService.isAuthenticated;
+  
+  post$: Observable<Post> | undefined;
   contactForm!: FormGroup;
-  isLoggedIn: boolean = false;
 
   constructor(
     private route: ActivatedRoute ,
     private postService: PostService,
     private fb: FormBuilder,
-    private cdr: ChangeDetectorRef
+    private messageService: MessageService
   ) {}
 
   ngOnInit(): void {
-    this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     this.contactForm = this.fb.group({
       subject: ['', Validators.required],
       message: ['', Validators.required]
     });
 
-    const index = Number(this.route.snapshot.paramMap.get('idx'));
-    
-    this.postService.getPost(index).subscribe({
-      next: (data) => {
-        this.post = data;
-        this.cdr.detectChanges();
-      },
-      error: (err) => console.error("Error fetching post details", err)
+    this.route.paramMap.subscribe(params => {
+      const id = Number(params.get('idx'));
+      this.post$ = this.postService.getPost(id);
     });
   }
   sendMessage() {
     if (this.contactForm.valid) {
-      console.log("Mock Sending Message to Advertiser:", this.contactForm.value);
+
+      const newMessage: Message = {
+        senderId: this.authService.user()!.id,
+        message: this.contactForm.value.message,
+        sentDate: new Date(),
+        read: false,
+        postId: Number(this.route.snapshot.paramMap.get('idx'))
+      };
+
+      this.messageService.sendMessage(newMessage);
+
       this.contactForm.reset();
-      alert("Message envoyé à l'annonceur !"); 
+      alert("Message envoyé !");
     }
   }
 }

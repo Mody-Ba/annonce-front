@@ -1,8 +1,8 @@
+
 import { Component, OnInit } from '@angular/core';
-import { PostService } from '../../services/post-service';
 import { Post } from '../../models/post';
 import { ActivatedRoute, Router} from '@angular/router';
-import { FormArray, FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -11,6 +11,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { CommonModule } from '@angular/common';
+import { PostService } from '../../services/post-service';
 
 @Component({
   selector: 'app-edit-post',
@@ -28,7 +29,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './edit-post.css',
 })
 export class EditPost implements OnInit{
-  postEdit!:Post;
+  post: Post | undefined;
   postForm!:FormGroup
 
   constructor(
@@ -44,20 +45,10 @@ export class EditPost implements OnInit{
     this.route.paramMap.subscribe(params => {
       const id = Number(params.get('idx'));
       
-      this.postService.getPost(id).subscribe({
+       this.postService.getPost(id).subscribe({
         next: (post) => {
-          this.postEdit = post;
-          this.postForm.patchValue(post); // Fill form with data
-
-          const phones = post.user?.phoneNumbers ?? [];
-          const formArray = this.phoneNumbers;
-          formArray.clear(); 
-
-          if (phones.length > 0) {
-            phones.forEach(p => formArray.push(this.fb.control(p)));
-          } else {
-            formArray.push(this.fb.control('')); // At least one empty input
-          }
+          this.post = post;
+          this.postForm.patchValue(post);
         },
         error: (err) => console.error("Error fetching post for edit", err)
       });
@@ -81,7 +72,7 @@ export class EditPost implements OnInit{
 
   save(): void {
     const updatedPost: Post = {
-      ...this.postEdit,
+      ...this.post,
       ...this.postForm.value
     };
 
@@ -91,14 +82,5 @@ export class EditPost implements OnInit{
       },
       error: (err) => console.error("Error updating post", err)
     });
-  }
-
-  //fonction pour acceder au formulaire
-  get phoneNumbers(): FormArray {
-    return this.postForm.get('user.phoneNumbers') as FormArray;
-  }
-  //pour ajouter un numero
-  addPhone() {
-    this.phoneNumbers.push(this.fb.control(''));
   }
 }

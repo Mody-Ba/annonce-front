@@ -1,11 +1,11 @@
-<mat-drawer-container class="example-container h-full">
+<mat-drawer-container class="h-full">
     <mat-drawer mode="side" opened id="drawer">
         <div class="flex flex-col text-xl pl-2 gap-4 pt-5 pr-2">
             <a matButton class="flex" routerLink="." routerLinkActive="route-active" [routerLinkActiveOptions]="{ exact: true }">
                 <mat-icon>list_alt</mat-icon>
                 <p class="hidden sm:block whitespace-nowrap">Mes Annonces</p>
             </a>
-            <a matButton class="flex" routerLink="./messages" routerLinkActive="route-active">
+            <a matButton class="flex" routerLink="messages" routerLinkActive="route-active">
                 <mat-icon>email</mat-icon>
                 <p class="hidden sm:block whitespace-nowrap">Messages</p>
             </a>

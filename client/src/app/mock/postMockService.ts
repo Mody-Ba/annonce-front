@@ -4,6 +4,7 @@ import { HttpRequest, HttpResponse } from "@angular/common/http";
 import { Post } from "../models/post";
 import { PostMockRepository } from "./postMockRepository";
 import { UserMockRepository } from "./userMockRepository";
+import { MessageMockRepository } from "./messageMockRepository";
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +12,7 @@ import { UserMockRepository } from "./userMockRepository";
 export class PostMockService implements MockService{
     constructor(
         private postMockRepository : PostMockRepository,
-        private userMockRepository : UserMockRepository
+        private userMockRepository : UserMockRepository,
     ) {}
 
     handle(req: HttpRequest<any>): HttpResponse<any> {
@@ -39,14 +40,14 @@ export class PostMockService implements MockService{
         });
     }
 
-    getPosts(): HttpResponse<Post[]>{
+    private getPosts(): HttpResponse<Post[]>{
         return new HttpResponse({
             status: 200,
             body: this.postMockRepository.getPosts()
         })
     }
 
-    getPost(id: number): HttpResponse<Post>{
+    private getPost(id: number): HttpResponse<Post>{
         const post = this.postMockRepository.getPost(id);
 
         if(post){
@@ -83,7 +84,7 @@ export class PostMockService implements MockService{
         });
     }
 
-    updatePost(updatedPost: Post) {
+    private updatePost(updatedPost: Post) {
         const res = this.postMockRepository.updatePost(updatedPost);
 
         if(!res){

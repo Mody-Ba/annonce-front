@@ -16,7 +16,7 @@
                         #rla="routerLinkActive"
                         [active]="rla.isActive"> Explorer les annonces
                      </a>
-                     @if (isLoggedIn) {
+                     @if (isAuthenticated()) {
                         <a mat-tab-link
                             [routerLink]="'./users/1'"
                             routerLinkActive
@@ -27,7 +27,7 @@
                 </nav>
             </div>
             <div class="flex gap-4 items-center">
-                @if (!isLoggedIn) {
+                @if (!isAuthenticated()) {
                   <button matButton="outlined" class="flex items-center justify-center" routerLink="./login">
                       <p class="text-base hidden sm:block ml-1">Connexion</p>
                       <mat-icon>person</mat-icon>
@@ -40,6 +40,9 @@
                 }
                 
             </div>
+            <button class="sm:hidden flex items-center hover:cursor-pointer hover:text-gray-600" (click)="snav.toggle()">
+                <mat-icon>menu</mat-icon>
+            </button>
         </div>
     </mat-toolbar>
     <mat-sidenav-container class="h-full">
@@ -54,7 +57,7 @@
                         [active]="rla.isActive"
                         (click)="snav.close()"> Explorer les annonces
                     </a>
-                    @if (isLoggedIn) {
+                    @if (isAuthenticated()) {
                         <a mat-tab-link
                             [routerLink]="'./users/1'"
                             routerLinkActive
@@ -72,5 +75,5 @@
             </div>
         </mat-tab-nav-panel>
     </mat-sidenav-container>
-    
+
 </div>
