@@ -18,6 +18,7 @@ export class MessageMockService implements MockService{
 
     handle(req: HttpRequest<any>): HttpResponse<any> {
         let match;
+        console.log(req.url);
 
         if (req.url == "api/messages" && req.method === 'POST')
             return this.sendMessage(req.body);
@@ -52,6 +53,7 @@ export class MessageMockService implements MockService{
     }
 
     private sendMessage(message: any): HttpResponse<any>{
+        console.log(message);
         this.messageMockRepository.addMessage(message);
         return new HttpResponse({
             status: 201,

@@ -19,7 +19,8 @@ export class MessageService {
   }
 
   sendMessage(message: Message){
-    return this.httpClient.post(`api/messages`, message);
+    console.log(message);
+    return this.httpClient.post<Message>(`api/messages`, message);
   }
 
   markAsReadMessage(msgId: number){

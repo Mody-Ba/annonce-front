@@ -64,11 +64,14 @@ export class DetailPost implements OnInit {
         read: false,
         postId: Number(this.route.snapshot.paramMap.get('idx'))
       };
-
-      this.messageService.sendMessage(newMessage);
-
-      this.contactForm.reset();
-      alert("Message envoyé !");
+      
+      this.messageService.sendMessage(newMessage).subscribe({
+        next: () => {
+          this.contactForm.reset();
+          alert("Message envoyé !");
+        },
+        error: () => alert("Erreur lors de l'envoi du message.")
+      });
     }
   }
 }
