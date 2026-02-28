@@ -11,21 +11,30 @@
                         #rla="routerLinkActive"
                         [active]="rla.isActive"> Explorer les annonces
                      </a>
-                     <a mat-tab-link
-                        [routerLink]="'./users/1'"
-                        routerLinkActive
-                        #rla1="routerLinkActive"
-                        [active]="rla1.isActive"> Mes annonces
-                     </a>
+                     @if (isLoggedIn) {
+                        <a mat-tab-link
+                            [routerLink]="'./users/1'"
+                            routerLinkActive
+                            #rla1="routerLinkActive"
+                            [active]="rla1.isActive"> Mes annonces
+                        </a>
+                        }
                 </nav>
             </div>
-            <button matButton="outlined" class="flex items-center justify-center" routerLink="./login">
-                <p class="text-base hidden sm:block ml-1">Connexion</p>
-                <mat-icon>person</mat-icon>
-            </button>
-            <button class="sm:hidden flex items-center hover:cursor-pointer hover:text-gray-600" (click)="snav.toggle()">
-                <mat-icon>menu</mat-icon>
-            </button>
+            <div class="flex gap-4 items-center">
+                @if (!isLoggedIn) {
+                  <button matButton="outlined" class="flex items-center justify-center" routerLink="./login">
+                      <p class="text-base hidden sm:block ml-1">Connexion</p>
+                      <mat-icon>person</mat-icon>
+                  </button>
+                } @else {
+                  <button matButton="outlined" class="flex items-center justify-center" (click)="logout()" routerLink="/">
+                      <p class="text-base hidden sm:block ml-1">Déconnexion</p>
+                      <mat-icon>logout</mat-icon>
+                  </button>
+                }
+                
+            </div>
         </div>
     </mat-toolbar>
     <mat-sidenav-container class="h-full">
@@ -40,13 +49,15 @@
                         [active]="rla.isActive"
                         (click)="snav.close()"> Explorer les annonces
                     </a>
-                    <a mat-tab-link
-                        [routerLink]="'./users/1'"
-                        routerLinkActive
-                        #rla1="routerLinkActive"
-                        [active]="rla1.isActive"
-                        (click)="snav.close()"> Mes annonces
-                    </a>
+                    @if (isLoggedIn) {
+                        <a mat-tab-link
+                            [routerLink]="'./users/1'"
+                            routerLinkActive
+                            #rla1="routerLinkActive"
+                            [active]="rla1.isActive"
+                            (click)="snav.close()"> Mes annonces
+                        </a>
+                    }
                 </div>
             </nav>
         </mat-sidenav>

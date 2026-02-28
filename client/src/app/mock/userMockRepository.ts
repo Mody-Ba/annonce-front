@@ -33,6 +33,17 @@ export class UserMockRepository{
         return this._users.find(u => u.id == id)
     }
 
+    createUser(user: User): User {
+        const nextId = this._users.length > 0 ? Math.max(...this._users.map(u => u.id)) + 1 : 1;
+        user.id = nextId;
+        
+        this._users.push(user);
+        
+        localStorage.setItem('mock_users', JSON.stringify(this._users));
+        
+        return user;
+    }
+
     updateUser(updatedUser: User): User | undefined {
         const index = this._users.findIndex(u => u.id === updatedUser.id);
         if (index !== -1) {

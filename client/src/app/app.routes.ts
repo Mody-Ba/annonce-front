@@ -17,10 +17,15 @@ export const routes: Routes = [
     children: [
       { path: '', component: MainPage },
       { path: 'post/:idx', component: DetailPost },
-      { path: 'users/:idx', component: UserDataLayout, children: [
-        { path: '', component: UserPostComponent },
-        { path: 'profile', component: UserProfileComponent },
-      ]},
+      { 
+        path: 'users/:idx',
+        component: UserDataLayout,
+        canActivate: [authGuard],
+        children: [
+          { path: '', component: UserPostComponent },
+          { path: 'profile', component: UserProfileComponent },
+        ]
+      },
       { path: 'editPost/:idx', component: EditPost,canActivate:[authGuard]},
       { path: 'login', component: Login },
       { path: 'sign-in', component: SignIn }

@@ -17,8 +17,10 @@ export class UserMockService implements MockService{
         
         if(req.url == "api/users" && req.method === 'GET')
             return this.getUsers();
+
+        if(req.url == "api/users" && req.method === 'POST')
+            return this.createUser(req.body);
             
-        // Check for specific user ID (GET or PUT)
         if((match = req.url.match(/api\/users\/(\d+$)/)?.[1])) {
             if (req.method === 'GET') {
                 return this.getUser(Number(match));
@@ -55,6 +57,11 @@ export class UserMockService implements MockService{
         return new HttpResponse({
             status: 404
         });
+    }
+
+    private createUser(user: User): HttpResponse<User> {
+        const newUser = this.userMockRepository.createUser(user);
+        return new HttpResponse({ status: 201, body: newUser });
     }
 
     private updateUser(user: User): HttpResponse<User> {
