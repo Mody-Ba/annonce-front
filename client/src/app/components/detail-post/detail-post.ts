@@ -28,6 +28,7 @@ import { MatInputModule } from '@angular/material/input';
 export class DetailPost implements OnInit {
   post?: Post;
   contactForm!: FormGroup;
+  isLoggedIn: boolean = false;
 
   constructor(
     private route: ActivatedRoute ,
@@ -37,6 +38,7 @@ export class DetailPost implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     this.contactForm = this.fb.group({
       subject: ['', Validators.required],
       message: ['', Validators.required]

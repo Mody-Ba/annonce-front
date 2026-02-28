@@ -28,6 +28,14 @@ export class MainLayout implements OnInit{
   @ViewChild(MatSidenav) sidenav!: MatSidenav
 
   constructor(private breakpointObserver: BreakpointObserver) {}
+
+  get isLoggedIn(): boolean {
+    return localStorage.getItem('isLoggedIn') === 'true';
+  }
+
+  logout(): void {
+    localStorage.removeItem('isLoggedIn');
+  }
   
   ngOnInit(): void {
     this.breakpointObserver.observe(['(max-width:640px)'])
