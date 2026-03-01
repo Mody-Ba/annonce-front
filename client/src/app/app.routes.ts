@@ -27,10 +27,10 @@ export const routes: Routes = [
           { path: '', component: UserPostComponent },
           { path: 'profile', component: UserProfileComponent },
           { path: 'messages', component: MessageComponent },
-          { path: 'createPost', component: CreatePost }
+          { path: 'createPost', component: CreatePost },
+          { path: 'editPost/:postIdx', component: EditPost }
         ]
       },
-      { path: 'editPost/:idx', component: EditPost,canActivate:[authGuard]},
       { path: 'login', component: Login },
       { path: 'sign-in', component: SignIn },
 

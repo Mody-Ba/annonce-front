@@ -33,16 +33,10 @@ export class UserPostComponent implements OnInit{
     'userId',
     'title',
     'shortDescription',
-    'longDescription',
     'price',
     'availableDate',
     'isActive',
     'views',
-    'addressLine',
-    'city',
-    'state',
-    'country',
-    'user',
     'actions'
   ];
 

@@ -1,82 +1,150 @@
 
 import { Component, inject, OnInit } from '@angular/core';
 import { Post } from '../../models/post';
-import { ActivatedRoute, Router} from '@angular/router';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink} from '@angular/router';
+import { FormArray, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatError, MatFormField, MatPrefix } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButton } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import { CommonModule } from '@angular/common';
+import { MatNativeDateModule, MatOption } from '@angular/material/core';
 import { PostService } from '../../services/post-service';
 import { AuthService } from '../../services/auth-service';
+import { MatIcon } from "@angular/material/icon";
+import { minLenghtArray } from '../../validators/array-validators';
+import { Country } from '../../models/country';
+import { State } from '../../models/state';
+import { MatSelect } from '@angular/material/select';
+import { LocationService } from '../../services/location-service';
+import { User } from '../../models/user';
 
 @Component({
   selector: 'app-edit-post',
   imports: [
     ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCheckboxModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    CommonModule
-  ],
+    MatButton,
+    MatFormField,
+    MatInputModule,
+    MatIcon,
+    MatPrefix,
+    RouterLink,
+    MatError,
+    MatSelect,
+    MatOption
+],
   templateUrl: './edit-post.html',
   styleUrl: './edit-post.css',
 })
 export class EditPost implements OnInit{
   private authService: AuthService = inject(AuthService);
-
+  imageSlots: number = 8;
+  today: Date = new Date();
   post: Post | undefined;
-  postForm!:FormGroup
+  countries: Country[] = [];
+  states: State[] = [];
 
   constructor(
     private route: ActivatedRoute,
     private postService: PostService,
-    private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private locationService: LocationService
   ) {}
 
+  private _postFormGroup = new FormGroup({
+    title: new FormControl(null, [Validators.required, Validators.minLength(10)]),
+    price: new FormControl(null, [Validators.required, Validators.min(0)]),
+    addressLine: new FormControl(null, [Validators.required]),
+    city: new FormControl(null, [Validators.required]),
+    countryId: new FormControl(null, [Validators.required]),
+    stateId: new FormControl(null, [Validators.required]),
+    availableDate: new FormControl(null, [Validators.required]),
+    shortDescription: new FormControl(null, [Validators.required, Validators.minLength(15)]),
+    longDescription: new FormControl(null, [Validators.required, Validators.minLength(30)]),
+    images: new FormArray([], [minLenghtArray(1)]),
+  });
+
+  get user(): User{
+    return this.authService.user()!;
+  }
+
+  get imagesFormArray(): FormArray{
+    return this._postFormGroup.get('images') as FormArray;
+  }
+
+  get postFormGroup(): FormGroup{
+    return this._postFormGroup;
+  }
+
+  get slots(): number[]{
+    return Array(Math.max(this.imageSlots/2, this.imagesFormArray.length)).fill(0);
+  }
+  
   ngOnInit(): void {
-    this.initForm();
+    this.locationService.getCountries().subscribe({
+      next: (data) => this.countries = data,
+      error: (err) => console.error("Erreur de chargement des pays", err)
+    });
 
     this.route.paramMap.subscribe(params => {
-      const id = Number(params.get('idx'));
+      const id = Number(params.get('postIdx'));
       
-       this.postService.getPost(id).subscribe({
+      this.postService.getPost(id).subscribe({
         next: (post) => {
           this.post = post;
-          this.postForm.patchValue(post);
+          this.post.images.forEach(i => {
+            this.imagesFormArray.push(new FormControl(i));
+          });     
+          this.postFormGroup.patchValue(post);
+
+          this.locationService.getStates(post.countryId).subscribe({
+            next: (states) => {
+              this.postFormGroup.get('stateId')?.setValue(post.stateId)
+              this.states = states
+            }
+          })
+
+          this._postFormGroup.get('countryId')?.valueChanges.subscribe(selectedCountryId => {   
+            console.log(1);
+            const stateControl = this._postFormGroup.get('stateId');
+            
+            stateControl?.setValue(null);
+            this.states = []; 
+
+            if (selectedCountryId) {
+              stateControl?.enable();
+              this.locationService.getStates(selectedCountryId).subscribe({
+                next: (data) => this.states = data,
+                error: (err) => console.error("Erreur de chargement des provinces", err)
+              });
+            } else {
+              stateControl?.disable();
+            }
+          });
         },
         error: (err) => console.error("Error fetching post for edit", err)
       });
     });
   }
 
-  initForm(): void {
-    this.postForm = this.fb.group({
-      title: [''], shortDescription: [''], longDescription: [''],
-      price: [0], city: [''], addressLine: [''], availableDate: [''],
-      isActive: [''], views: [''],
-      state: this.fb.group({ id: [''], countryId: [''], name: [''] }),
-      country: this.fb.group({ id: [''], name: [''] }),
-      user: this.fb.group({
-        id: [''], username: [''], email: [''], firstName: [''], lastName: [''],
-        addressLine: [''], phoneNumbers: this.fb.array([]), city: [''],
-        stateId: [''], countryId: ['']
-      })
-    });
+  mockAddImage(){
+    const imgs: string[] = ["app1.jpg", "app2.jpg", "app3.jpg", "app4.jpg"]
+
+    const imgIdx = Math.floor(Math.random() * imgs.length)
+
+    this.imagesFormArray.push(new FormControl(imgs[imgIdx]));
+  }
+
+  removeImage(index: number) {
+    this.imagesFormArray.removeAt(index);
   }
 
   save(): void {
     const updatedPost: Post = {
       ...this.post,
-      ...this.postForm.value
+      ...this.postFormGroup.value
     };
 
     this.postService.updatePost(updatedPost).subscribe({

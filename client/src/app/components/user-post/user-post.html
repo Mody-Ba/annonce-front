@@ -37,14 +37,8 @@
   
         <!-- Short Desc -->
         <ng-container matColumnDef="shortDescription">
-          <th mat-header-cell *matHeaderCellDef>Short Desc</th>
+          <th mat-header-cell *matHeaderCellDef>Description Courte</th>
           <td mat-cell *matCellDef="let p">{{ p.shortDescription }}</td>
-        </ng-container>
-  
-        <!-- Long Desc -->
-        <ng-container matColumnDef="longDescription">
-          <th mat-header-cell *matHeaderCellDef>Long Desc</th>
-          <td mat-cell *matCellDef="let p">{{ p.longDescription }}</td>
         </ng-container>
   
         <!-- Price -->
@@ -57,7 +51,7 @@
   
         <!-- Date -->
         <ng-container matColumnDef="availableDate">
-          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <th mat-header-cell *matHeaderCellDef>Date Disponible</th>
           <td mat-cell *matCellDef="let p">
             {{ p.availableDate | date:'dd/MM/yyyy' }}
           </td>
@@ -80,39 +74,7 @@
             <span class="views">{{ p.views }}</span>
           </td>
         </ng-container>
-  
-        <!-- Address -->
-        <ng-container matColumnDef="addressLine">
-          <th mat-header-cell *matHeaderCellDef>Adresse</th>
-          <td mat-cell *matCellDef="let p">{{ p.addressLine }}</td>
-        </ng-container>
-  
-        <!-- City -->
-        <ng-container matColumnDef="city">
-          <th mat-header-cell *matHeaderCellDef>Ville</th>
-          <td mat-cell *matCellDef="let p">{{ p.city }}</td>
-        </ng-container>
-  
-        <!-- Province -->
-        <ng-container matColumnDef="state">
-          <th mat-header-cell *matHeaderCellDef>Province</th>
-          <td mat-cell *matCellDef="let p">{{ p.state?.name }}</td>
-        </ng-container>
-  
-        <!-- Country -->
-        <ng-container matColumnDef="country">
-          <th mat-header-cell *matHeaderCellDef>Pays</th>
-          <td mat-cell *matCellDef="let p">{{ p.country?.name }}</td>
-        </ng-container>
-  
-        <!-- Owner -->
-        <ng-container matColumnDef="user">
-          <th mat-header-cell *matHeaderCellDef>Propriétaire</th>
-          <td mat-cell *matCellDef="let p">
-            {{ p.user?.firstName }} {{ p.user?.lastName }}
-          </td>
-        </ng-container>
-  
+
         <!-- Rows -->
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row
@@ -126,8 +88,8 @@
           <th mat-header-cell *matHeaderCellDef>Actions</th>
           <td mat-cell *matCellDef="let p">
             <button mat-button color="primary"
-                    [routerLink]="['/editPost', p.id]">
-              Edit
+                    [routerLink]="['./editPost', p.id]">
+              <mat-icon>edit</mat-icon>
             </button>
           </td>
         </ng-container>

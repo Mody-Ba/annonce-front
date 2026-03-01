@@ -39,7 +39,6 @@ import { PostService } from '../../services/post-service';
 
 export class CreatePost implements OnInit{
   imageSlots: number = 8;
-  images: string[] = [];
   today: Date = new Date();
   countries: Country[] = [];
   states: State[] = [];
@@ -97,7 +96,7 @@ export class CreatePost implements OnInit{
   }
 
   get slots(): number[]{
-    return Array(Math.max(this.imageSlots/2, this.images.length)).fill(0);
+    return Array(Math.max(this.imageSlots/2, this.imagesFormArray.length)).fill(0);
   }
 
   mockAddImage(){
@@ -105,12 +104,10 @@ export class CreatePost implements OnInit{
 
     const imgIdx = Math.floor(Math.random() * imgs.length)
 
-    this.images.push(imgs[imgIdx]);
     this.imagesFormArray.push(new FormControl(imgs[imgIdx]));
   }
 
   removeImage(index: number) {
-    this.images.splice(index, 1);
     this.imagesFormArray.removeAt(index);
   }
 
@@ -133,7 +130,7 @@ export class CreatePost implements OnInit{
       availableDate: formValues.availableDate!,
       shortDescription: formValues.shortDescription!,
       longDescription: formValues.longDescription!,
-      images: this.images,
+      images: this.imagesFormArray.getRawValue(),
     };
 
     this.postService.createPost(newPost).subscribe({

@@ -1,96 +1,159 @@
-<form  [formGroup]="postForm" class="edit-container">
-  <h2>Modifier Post</h2>
-
-  <!-- TITLE -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Title</mat-label>
-    <input matInput formControlName="title">
-  </mat-form-field>
-
-  <!-- SHORT DESCRIPTION -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Short Description</mat-label>
-    <input matInput formControlName="shortDescription">
-  </mat-form-field>
-
-  <!-- PRICE -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Price</mat-label>
-    <input matInput type="number" formControlName="price">
-  </mat-form-field>
-
-  <!-- CITY -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>City</mat-label>
-    <input matInput formControlName="city">
-  </mat-form-field>
-
-  <!-- ADDRESS LINE -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Address</mat-label>
-    <input matInput formControlName="addressLine">
-  </mat-form-field>
-
-  <!-- DATE -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Date</mat-label>
-    <input matInput type="date" formControlName="availableDate">
-  </mat-form-field>
-
-  <!-- ACTIVE -->
-  <mat-checkbox formControlName="isActive">
-    Active
-  </mat-checkbox>
-
-  <!-- VIEWS -->
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Views</mat-label>
-    <input matInput type="number" formControlName="views">
-  </mat-form-field>
-
-  <!-- STATE -->
-  <div formGroupName="state" class="section">
-    <h3>State</h3>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>ID</mat-label>
-      <input matInput formControlName="id">
-    </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Country ID</mat-label>
-      <input matInput formControlName="countryId">
-    </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Name</mat-label>
-      <input matInput formControlName="name">
-    </mat-form-field>
-  </div>
-
-  <!-- COUNTRY -->
-  <div formGroupName="country" class="section">
-    <h3>Country</h3>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>ID</mat-label>
-      <input matInput formControlName="id">
-    </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Name</mat-label>
-      <input matInput formControlName="name">
-    </mat-form-field>
-  </div>
-
-  <!-- USER -->
-  <div formGroupName="user" class="section">
-    <h3>User</h3>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Username</mat-label>
-      <input matInput formControlName="username">
-    </mat-form-field>
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Email</mat-label>
-      <input matInput formControlName="email">
-    </mat-form-field>
-  </div>
-  <button mat-raised-button color="primary"  (click)="save()">
-    Save
-  </button>
-</form>
+<div class="flex flex-col gap-10 p-10 min-h-full pt-5 pb-5 items-center bg-gray-100">
+    <div class="flex flex-col items-center gap-2 text-center">
+        <p class="text-black font-semibold text-2xl">Modifier votre annonce</p>
+        <p class="text-gray-500 text-sm">Remplissez les détails de votre annonce de location</p>
+    </div>
+    <div class="shadow-md bg-white h-full w-full rounded-2xl">
+        <form [formGroup]="postFormGroup" class="p-5 flex flex-col items-start justify-between h-full">
+            <div class="flex flex-col gap-2 w-full">
+                <p class="text-lg font-medium">Information de base</p>
+                <div class="w-full flex flex-col gap-2">
+                    <label for="title" class="text-sm font-medium">Titre de l'annonce</label>
+                    <mat-form-field appearance="outline" id="title" class="w-full">
+                        <input matInput formControlName="title" type="text">
+                        @if(postFormGroup.controls['title'].hasError('required')){
+                            <mat-error>Le titre <strong>requis</strong></mat-error>
+                        }
+                        @if(postFormGroup.controls['title'].hasError('minlength')){
+                            <mat-error>Le titre doit contenir au moins <strong>10</strong> caractères</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="w-full flex flex-col gap-2">
+                    <label for="price" class="text-sm font-medium">Prix par mois</label>
+                    <mat-form-field appearance="outline" id="price" class="w-full">
+                        <mat-icon matPrefix>attach_money</mat-icon>
+                        <input matInput formControlName="price" type="number">
+                        @if(postFormGroup.controls['price'].hasError('required')){
+                            <mat-error>Le prix <strong>requis</strong></mat-error>
+                        }
+                        @if(postFormGroup.controls['price'].hasError('min')){
+                            <mat-error>Le prix doit être supérieur à 0</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="flex w-full justify-between flex-col lg:flex-row lg:gap-10">
+                    <div class="w-full flex flex-col gap-2">
+                        <label for="address-line" class="text-sm font-medium">Adresse</label>
+                        <mat-form-field appearance="outline" id="address-line" class="w-full">
+                            <input matInput formControlName="addressLine" type="text" placeholder="Où se situe votre logement ?">
+                            @if(postFormGroup.controls['addressLine'].hasError('required')){
+                                <mat-error>L'adresse est <strong>requise</strong></mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex flex-col gap-2">
+                        <label for="city" class="text-sm font-medium">Ville</label>
+                        <mat-form-field appearance="outline" id="city" class="w-full">
+                            <input matInput formControlName="city" type="text" placeholder="Dans quelle ville ?">
+                            @if(postFormGroup.controls['city'].hasError('required')){
+                                <mat-error>La ville est <strong>requise</strong></mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="flex w-full justify-between flex-col lg:flex-row lg:gap-10">
+                    <div class="w-full flex flex-col gap-2">
+                        <label for="country" class="text-sm font-medium">Pays</label>
+                        <mat-form-field appearance="outline" id="country" class="w-full">
+                            <mat-select placeholder="Sélectionnez..." formControlName="countryId" >
+                                @for(country of countries; track country.id) {
+                                    <mat-option [value]="country.id">{{ country.name }}</mat-option>
+                                }
+                            </mat-select>
+                            @if(postFormGroup.controls['countryId'].hasError('required')){
+                                <mat-error>Le pays est <strong>requis</strong></mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex flex-col gap-2">
+                        <label for="state" class="text-sm font-medium">État/Province</label>
+                        <mat-form-field appearance="outline" id="state" class="w-full">
+                            <mat-select placeholder="Sélectionnez..." formControlName="stateId">
+                                @for(state of states; track state.id) {
+                                    <mat-option [value]="state.id">{{ state.name }}</mat-option>
+                                }
+                            </mat-select>
+                            @if(postFormGroup.controls['stateId'].hasError('required')){
+                                <mat-error>L'État/Province est <strong>requise</strong></mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="w-full flex flex-col gap-2">
+                    <label for="availability" class="text-sm font-medium">Disponibilité</label>
+                    <mat-form-field appearance="outline" id="availability" class="w-full">
+                        <input matInput [matDatepicker]="picker" formControlName="availableDate" placeholder="Choose a date">
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker [startAt]="today"></mat-datepicker>
+                        @if(postFormGroup.controls['availableDate'].hasError('required')){
+                            <mat-error>La date de disponibilité est <strong>requise</strong></mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <p class="text-lg font-medium">Photos</p>
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2 overflow-x-auto flex-row justify-start 2xl:flex-wrap 2xl:justify-center">
+                        @for(i of slots; let idx = $index; track idx){
+                            @if(imagesFormArray.length > idx){
+                                <div class="relative h-48 aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
+                                    <button type="button" mat-icon-button color="warn" class="absolute top-2 right-2 z-10 hover:cursor-pointer" (click)="removeImage(idx)">
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                                <img src="/images/{{imagesFormArray.at(idx).value}}" alt="Image de l'annonce" class="w-full h-full object-contain rounded-lg">
+                            </div>
+                            }@else{
+                                <div class="h-48 aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
+                                    <mat-icon class="w-full h-full object-cover rounded-lg">image</mat-icon>
+                                </div>
+                            }
+                        }
+                    </div>
+                    <div class="flex items-center flex-col gap-1">
+                        <!-- <input type="file" #fileInput hidden accept=".jpg,.png" (change)="onFileSelected($event)"> -->
+                        <button matButton="filled" type="button" [disabled]="imagesFormArray.length >= imageSlots" class="w-full" (click)="mockAddImage()">
+                            <mat-icon>add_box</mat-icon>
+                            Ajouter des photos
+                        </button>
+                        <p class="text-gray-600 italic">Ajoutez jusqu'à <strong>{{imageSlots}}</strong> photos. Formats supportés : JPG, PNG</p>
+                        @if(postFormGroup.controls['images'].hasError('minlength')){
+                            <p class="text-red-700 text-xs">Vous devez ajouter au moins <strong>1</strong> image</p>
+                        }
+                    </div>
+                </div>
+                <p class="text-lg font-medium">Détails supplémentaires</p>
+                <div class="w-full flex flex-col gap-2">
+                    <label for="description" class="text-sm font-medium">Description Courte</label>
+                    <mat-form-field appearance="outline" id="description" class="w-full">
+                        <input matInput formControlName="shortDescription" type="text" placeholder="Décrivez votre logement en quelques mots...">
+                        @if(postFormGroup.controls['shortDescription'].hasError('required')){
+                            <mat-error>La description courte est <strong>requise</strong></mat-error>
+                        }
+                        @if(postFormGroup.controls['shortDescription'].hasError('minlength')){
+                            <mat-error>La description courte doit contenir au moins <strong>15</strong> caractères</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="w-full flex flex-col gap-2">
+                    <label for="description" class="text-sm font-medium">Description Complète</label>
+                    <mat-form-field appearance="outline" id="description" class="w-full">
+                        <textarea matInput rows="3" formControlName="longDescription" placeholder="Décrivez votre logement..."></textarea>
+                        @if(postFormGroup.controls['longDescription'].hasError('required')){
+                            <mat-error>La description complète est <strong>requise</strong></mat-error>
+                        }
+                        @if(postFormGroup.controls['longDescription'].hasError('minlength')){
+                            <mat-error>La description complète doit contenir au moins <strong>30</strong> caractères</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <button matButton="filled" class="w-full" (click)="save()">
+                        <mat-icon>save</mat-icon>
+                        Enregistrer les changements
+                    </button>
+                    <a [routerLink]="['/users/', user.id]" class="text-blue-900">Retour à vos annonces</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
