@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Post } from "../models/post";
+import { Post, PostCreationDTO } from "../models/post";
 
 @Injectable({
     providedIn: 'root'
@@ -66,5 +66,17 @@ export class PostMockRepository{
         }
 
         return undefined;
+    }
+
+    createPost(post: PostCreationDTO) : Post {
+        const newPost: Post = {
+            ...post,
+            id: this._posts.length + 1,
+            isActive: true,
+            views: 0
+        }
+        this._posts.push(newPost);
+        
+        return newPost;
     }
 }

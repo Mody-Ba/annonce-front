@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { MockService } from "./mockInterceptor";
 import { HttpRequest, HttpResponse } from "@angular/common/http";
-import { Post } from "../models/post";
+import { Post, PostCreationDTO } from "../models/post";
 import { PostMockRepository } from "./postMockRepository";
 import { UserMockRepository } from "./userMockRepository";
 import { MessageMockRepository } from "./messageMockRepository";
@@ -29,6 +29,8 @@ export class PostMockService implements MockService{
                 return this.updatePost(req.body); 
             }
         }
+        if (req.url == "api/posts" && req.method === 'POST')
+            this.createPost(req.body);
 
         if ((match = req.url.match(/api\/posts\/user\/(\d+$)/)?.[1]))
             return this.getUserPost(Number(match));
@@ -37,6 +39,20 @@ export class PostMockService implements MockService{
             status: 400,
             responseType: "error",
             body: "Invalid URL"
+        });
+    }
+
+    private createPost(post: PostCreationDTO): HttpResponse<Post> {
+        const newPost = this.postMockRepository.createPost(post);
+
+        if(!newPost){
+            return new HttpResponse({
+                status: 500,
+            });
+        }
+        return new HttpResponse({
+            status: 200,
+            body: newPost
         });
     }
 

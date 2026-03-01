@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Post } from '../models/post';
+import { Post, PostCreationDTO } from '../models/post';
 
 @Injectable({
   providedIn: 'root',
@@ -25,5 +25,9 @@ export class PostService {
 
   updatePost(post: Post): Observable<Post> {
     return this.httpClient.put<Post>(`api/posts/${post.id}`, post);
+  }
+
+  createPost(post: PostCreationDTO): Observable<Post> {
+    return this.httpClient.post<Post>(`api/posts`, post);
   }
 }
