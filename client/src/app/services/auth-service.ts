@@ -13,7 +13,12 @@ export class AuthService {
 
   constructor(
     private httpClient: HttpClient
-  ) {}
+  ) {
+    const savedUser = localStorage.getItem('auth_user');
+    if (savedUser) {
+      this._user.set(JSON.parse(savedUser));
+    }
+  }
 
   readonly isAuthenticated = computed(() => !!this._user());
 
@@ -23,7 +28,10 @@ export class AuthService {
 
   authenticate(userLogin: UserLogin){
     return this.httpClient.post<User>("api/auth/login", userLogin).pipe(
-      tap(user => this._user.set(user)),
+      tap(user => {
+        this._user.set(user)
+        localStorage.setItem('auth_user', JSON.stringify(user));
+      }),
       catchError(() => {
         this._user.set(null);
         return of(null);

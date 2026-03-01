@@ -18,7 +18,7 @@
                      </a>
                      @if (isAuthenticated()) {
                         <a mat-tab-link
-                            [routerLink]="'./users/1'"
+                            [routerLink]="['./users/', user()?.id]"
                             routerLinkActive
                             #rla1="routerLinkActive"
                             [active]="rla1.isActive"> Mes annonces
@@ -59,7 +59,7 @@
                     </a>
                     @if (isAuthenticated()) {
                         <a mat-tab-link
-                            [routerLink]="'./users/1'"
+                            [routerLink]="['./users/', user()?.id]"
                             routerLinkActive
                             #rla1="routerLinkActive"
                             [active]="rla1.isActive"

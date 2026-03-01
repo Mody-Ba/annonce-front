@@ -23,7 +23,7 @@ export class MockInterceptor implements HttpInterceptor{
     
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
         var res : HttpResponse<any> | undefined;
-        console.log(req.url);
+
         if(req.url.startsWith('api/users'))
             res = this.userMockService.handle(req);
         if(req.url.startsWith('api/posts'))

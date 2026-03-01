@@ -30,6 +30,7 @@ export class MainLayout implements OnInit{
 
   private authService: AuthService = inject(AuthService);
   readonly isAuthenticated = this.authService.isAuthenticated;
+  readonly user = this.authService.user;
 
   constructor(
     private breakpointObserver: BreakpointObserver

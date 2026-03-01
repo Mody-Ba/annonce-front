@@ -8,6 +8,7 @@ import { MatCardModule } from '@angular/material/card';
 import { CommonModule } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 import { Observable } from 'rxjs';
+import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-user-post',
@@ -19,9 +20,9 @@ import { Observable } from 'rxjs';
     MatTableModule,
     MatButtonModule,
     MatCardModule,
-    MatDividerModule
-
-  ],
+    MatDividerModule,
+    MatIcon
+],
   templateUrl: './user-post.html',
   styleUrl: './user-post.css',
 })
@@ -55,5 +56,9 @@ export class UserPostComponent implements OnInit{
       const id = Number(params.get('idx'));
       this.posts$ = this.postService.getUserPosts(id);
     });
+  }
+
+  addPost(): void {
+    // Navigate to the add post page
   }
 }
