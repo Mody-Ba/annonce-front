@@ -27,12 +27,17 @@
       <p><strong>Province :</strong> {{ post.state?.name }}</p>
       <p><strong>Pays :</strong> {{ post.country?.name }}</p>
 
+      <div class="map-container">
+        <iframe 
+          class="map-frame"
+          [src]="getMapUrl(post)" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
       <mat-divider></mat-divider>
 
       <h3>Propriétaire</h3>
-
-      <p><strong>Nom :</strong> {{ post.user?.firstName }} {{ post.user?.lastName }}</p>
-      <p><strong>Email :</strong> {{ post.user?.email }}</p>
 
       <p><strong>Nom :</strong> {{ post.user?.firstName }} {{ post.user?.lastName }}</p>
       <p><strong>Email :</strong> {{ post.user?.email }}</p>
