@@ -1,10 +1,17 @@
-<mat-card class="main-card">
+<mat-card class="main-card gap-2">
 
   <mat-card-title class="card-title">
     Liste des posts
   </mat-card-title>
 
   <mat-divider></mat-divider>
+
+  <div class="w-full flex justify-end">
+    <button matButton="filled" color="primary" (click)="addPost()">
+      <mat-icon>add</mat-icon>
+      Ajouter un post
+    </button>
+  </div>
   @if(posts$ | async; as posts){
     <div class="table-container">
   

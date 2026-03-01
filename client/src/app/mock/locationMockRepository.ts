@@ -27,6 +27,11 @@ export class LocationMockRepository{
             id: "ON",
             countryId: "CA",
             name: "Ontario"
+        },
+        {
+            id: "NY",
+            countryId: "US",
+            name: "New York"
         }
     ];
 

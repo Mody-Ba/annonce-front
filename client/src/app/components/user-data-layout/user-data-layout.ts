@@ -19,5 +19,4 @@ import { RouterModule, RouterOutlet } from '@angular/router';
   styleUrl: './user-data-layout.css',
 })
 export class UserDataLayout {
-  activeLink: string = './users/1';
 }

@@ -54,7 +54,7 @@ export class Login {
       }).subscribe({
         next: (response) => {
           if(response){
-            this.router.navigate(['/users/1']);
+            this.router.navigate(['./users/', this.authService.user()?.id]);
           }else{
             this._loginForm.setErrors({ invalidCredentials: true });
           }

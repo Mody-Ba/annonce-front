@@ -1,5 +1,5 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Post } from '../../models/post';
 import { ActivatedRoute, Router} from '@angular/router';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
@@ -12,6 +12,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { CommonModule } from '@angular/common';
 import { PostService } from '../../services/post-service';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-edit-post',
@@ -29,6 +30,8 @@ import { PostService } from '../../services/post-service';
   styleUrl: './edit-post.css',
 })
 export class EditPost implements OnInit{
+  private authService: AuthService = inject(AuthService);
+
   post: Post | undefined;
   postForm!:FormGroup
 
@@ -78,7 +81,7 @@ export class EditPost implements OnInit{
 
     this.postService.updatePost(updatedPost).subscribe({
       next: () => {
-        this.router.navigate(['/users/1']);
+        this.router.navigate(['/users/', this.authService.user()?.id]);
       },
       error: (err) => console.error("Error updating post", err)
     });
