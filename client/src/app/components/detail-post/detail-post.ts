@@ -9,10 +9,12 @@ import {MatDividerModule} from '@angular/material/divider';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser'
 import { Observable } from 'rxjs';
 import { AuthService } from '../../services/auth-service';
 import { Message } from '../../models/message';
 import { MessageService } from '../../services/message-service';
+
 
 @Component({
   selector: 'app-post-detail',
@@ -27,7 +29,8 @@ import { MessageService } from '../../services/message-service';
     MatFormFieldModule,
     MatInputModule
   ],
-  templateUrl: './detail-post.html'
+  templateUrl: './detail-post.html',
+  styleUrl: './detail-post.css'
 })
 export class DetailPost implements OnInit {
   private authService: AuthService = inject(AuthService);
@@ -40,7 +43,8 @@ export class DetailPost implements OnInit {
     private route: ActivatedRoute ,
     private postService: PostService,
     private fb: FormBuilder,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit(): void {
@@ -54,6 +58,20 @@ export class DetailPost implements OnInit {
       this.post$ = this.postService.getPost(id);
     });
   }
+
+  getMapUrl(post: Post): SafeResourceUrl {
+    if (!post) return this.sanitizer.bypassSecurityTrustResourceUrl('');
+    
+    // Combine the location fields into one query string
+    const fullAddress = `${post.addressLine}, ${post.city}, ${post.state?.name}, ${post.country?.name}`;
+    const encodedAddress = encodeURIComponent(fullAddress);
+    
+    // Standard Google Maps embed URL
+    const url = `https://maps.google.com/maps?q=${encodedAddress}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+    
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
+
   sendMessage() {
     if (this.contactForm.valid) {
 
