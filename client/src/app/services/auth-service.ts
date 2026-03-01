@@ -24,6 +24,7 @@ export class AuthService {
 
   logout() {
     this._user.set(null);
+    localStorage.removeItem('auth_user');
   }
 
   authenticate(userLogin: UserLogin){

@@ -57,8 +57,4 @@ export class UserPostComponent implements OnInit{
       this.posts$ = this.postService.getUserPosts(id);
     });
   }
-
-  addPost(): void {
-    // Navigate to the add post page
-  }
 }

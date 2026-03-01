@@ -10,6 +10,7 @@ import { MainPage } from './components/main-page/main-page';
 import { DetailPost } from './components/detail-post/detail-post';
 import { UserProfileComponent } from './components/user-profile/user-profile';
 import { MessageComponent } from "./components/message/message";
+import { CreatePost } from './components/create-post/create-post';
 
 export const routes: Routes = [
   {
@@ -25,7 +26,8 @@ export const routes: Routes = [
         children: [
           { path: '', component: UserPostComponent },
           { path: 'profile', component: UserProfileComponent },
-          { path: 'messages', component: MessageComponent }
+          { path: 'messages', component: MessageComponent },
+          { path: 'createPost', component: CreatePost }
         ]
       },
       { path: 'editPost/:idx', component: EditPost,canActivate:[authGuard]},
