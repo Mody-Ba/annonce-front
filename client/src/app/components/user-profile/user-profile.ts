@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService } from '../../services/user-service';
 import { User } from '../../models/user';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,99 +7,122 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
+import { Country } from '../../models/country';
+import { State } from '../../models/state';
+import { LocationService } from '../../services/location-service';
+import { minLenghtArray } from '../../validators/array-validators';
+import { AuthService } from '../../services/auth-service';
+import { MatOption } from "@angular/material/core";
+import { MatSelect } from '@angular/material/select';
 
 @Component({
   selector: 'app-user-profile',
   standalone: true,
   imports: [
-    ReactiveFormsModule, MatFormFieldModule, MatInputModule, 
-    MatButtonModule, MatIconModule, CommonModule
-  ],
+    ReactiveFormsModule, MatFormFieldModule, MatInputModule,
+    MatButtonModule, MatIconModule, CommonModule,
+    MatOption, MatSelect
+],
   templateUrl: './user-profile.html'
 })
 export class UserProfileComponent implements OnInit {
-  userForm!: FormGroup;
-  currentUser!: User;
+  countries: Country[] = [];
+  states: State[] = [];
+
+  private _profileForm = new FormGroup({
+    firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    lastName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    username: new FormControl({value: '', disabled: true}, [Validators.required, Validators.minLength(5)]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    phoneNumbers: new FormArray([], [Validators.required, minLenghtArray(1)]),
+    addressLine: new FormControl('', [Validators.required]),
+    city: new FormControl('', [Validators.required]),
+    countryId: new FormControl('', [Validators.required]),
+    stateId: new FormControl('', [Validators.required]),
+  });
 
   constructor(
     private fb: FormBuilder,
     private userService: UserService,
-    private cdr: ChangeDetectorRef
+    private locationService: LocationService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    this.initForm();
+    this.locationService.getCountries().subscribe({
+      next: (data) => this.countries = data,
+      error: (err) => console.error("Erreur de chargement des pays", err)
+    });
 
-    const currentUserId = 1;
-
-    this.userService.getUser(currentUserId).subscribe({
+    this.userService.getUser(this.authService.user()!.id).subscribe({
       next: (user) => {
-        this.currentUser = user;
-        this.userForm.patchValue(user);
+        this.profileForm.patchValue(user);
         
         const phones = user.phoneNumbers ?? [];
-        this.phoneNumbers.clear();
-        if (phones.length > 0) {
-          phones.forEach(p => this.phoneNumbers.push(this.fb.control(p, Validators.required)));
-        } else {
-          this.addPhone();
-        }
+        this.phoneNumbersFormArray.clear();
+        phones.forEach(p => this.phoneNumbersFormArray.push(this.fb.control(p, Validators.required)));
+      
+        this.locationService.getStates(user.countryId).subscribe({
+          next: (states) => {
+            this.profileForm.get('stateId')?.setValue(user.stateId)
+            this.states = states
+          }
+        })
 
-        this.cdr.detectChanges();
+        this.profileForm.get('countryId')?.valueChanges.subscribe(selectedCountryId => {   
+          const stateControl = this.profileForm.get('stateId');
+          
+          stateControl?.setValue(null);
+          this.states = []; 
+
+          if (selectedCountryId) {
+            stateControl?.enable();
+            this.locationService.getStates(selectedCountryId).subscribe({
+              next: (data) => this.states = data,
+              error: (err) => console.error("Erreur de chargement des provinces", err)
+            });
+          } else {
+            stateControl?.disable();
+          }
+        });
       },
       error: (err) => console.error("Error loading profile", err)
     });
   }
 
-  initForm() {
-    this.userForm = this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      username: [{value: '', disabled: true}],
-      email: ['', [Validators.required, Validators.email]],
-      phoneNumbers: this.fb.array([]),
-      addressLine: ['', Validators.required],
-      city: ['', Validators.required],
-      stateId: ['', Validators.required],
-      countryId: ['', Validators.required]
-    });
+  get phoneNumbersFormArray(): FormArray{
+    return this._profileForm.get('phoneNumbers') as FormArray;
   }
 
-  get phoneNumbers(): FormArray {
-    return this.userForm.get('phoneNumbers') as FormArray;
+  get profileForm(): FormGroup{
+    return this._profileForm;
   }
 
   addPhone() {
-    this.phoneNumbers.push(this.fb.control('', Validators.required));
+    this.phoneNumbersFormArray.push(this.fb.control('', Validators.required));
   }
 
   removePhone(index: number) {
-    if (this.phoneNumbers.length > 1) {
-      this.phoneNumbers.removeAt(index);
+    if (this.phoneNumbersFormArray.length > 1) {
+      this.phoneNumbersFormArray.removeAt(index);
     }
   }
 
   saveProfile() {
-    if (this.userForm.valid) {
-      const updatedUser: User = {
-        ...this.currentUser,
-        ...this.userForm.getRawValue() 
-      };
-
-      this.userService.updateUser(updatedUser).subscribe({
-        next: (res) => {
-          alert("Profil mis à jour avec succès !");
-        },
-        error: (err) => console.error("Error updating profile", err)
-      });
-    } else {
-      console.warn("Le formulaire est invalide ! Voici les erreurs :");
-      Object.keys(this.userForm.controls).forEach(key => {
-        const controlErrors = this.userForm.get(key)?.errors;
-        if (controlErrors != null) {
-          console.log('Champ en erreur: ' + key, controlErrors);
-        }
-      });
+    if(this._profileForm.invalid){
+      this._profileForm.markAllAsTouched();
+      return;
     }
+    const updatedUser: User = {
+      id: this.authService.user()!.id,
+      ...this.profileForm.getRawValue(),
+    };
+
+    this.userService.updateUser(updatedUser).subscribe({
+      next: (res) => {
+        alert("Profil mis à jour avec succès !");
+      },
+      error: (err) => console.error("Error updating profile", err)
+    });
   }
 }

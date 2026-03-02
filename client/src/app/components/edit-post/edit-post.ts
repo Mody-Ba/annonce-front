@@ -110,7 +110,6 @@ export class EditPost implements OnInit{
           })
 
           this._postFormGroup.get('countryId')?.valueChanges.subscribe(selectedCountryId => {   
-            console.log(1);
             const stateControl = this._postFormGroup.get('stateId');
             
             stateControl?.setValue(null);
