@@ -51,7 +51,7 @@ export class LocationMockRepository{
         return this._states.filter(s => s.countryId === countryId);
     }
 
-    getState(stateId: string) : State | undefined{
-        return this._states.find(s => s.id === stateId);
+    getState(countryId: string, stateId: string) : State | undefined{
+        return this._states.find(s => s.id === stateId && s.countryId === countryId);
     } 
 }

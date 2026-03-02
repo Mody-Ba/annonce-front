@@ -6,7 +6,12 @@
     <div class="shadow-md bg-white h-full w-full rounded-2xl">
         <form [formGroup]="postFormGroup" class="p-5 flex flex-col items-start justify-between h-full">
             <div class="flex flex-col gap-2 w-full">
-                <p class="text-lg font-medium">Information de base</p>
+                <div class="flex justify-between gap-2">
+                    <p class="text-lg font-medium">Information de base</p>
+                    <mat-checkbox formControlName="isActive">
+                        <p class="text-base font-medium">Publication active</p>
+                    </mat-checkbox>
+                </div>
                 <div class="w-full flex flex-col gap-2">
                     <label for="title" class="text-sm font-medium">Titre de l'annonce</label>
                     <mat-form-field appearance="outline" id="title" class="w-full">

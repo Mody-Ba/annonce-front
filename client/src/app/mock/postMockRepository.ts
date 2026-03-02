@@ -46,8 +46,28 @@ export class PostMockRepository{
         }
     ];
 
-    getPosts() : Post[]{
-        return this._posts;
+    constructor() {
+        const savedPosts = localStorage.getItem('mock_posts');
+        if (savedPosts) {
+            this._posts = JSON.parse(savedPosts);
+            this._posts.forEach(p => {
+                p.availableDate = new Date(p.availableDate)
+            })
+        }
+    }
+
+    viewPost(postId: number) : boolean {
+        const index = this._posts.findIndex(p => p.id === postId);
+        if(index !== -1){
+            this._posts[index].views += 1;
+            localStorage.setItem('mock_posts', JSON.stringify(this._posts));
+            return true;
+        }
+        return false;
+    }
+
+    getActivePosts() : Post[]{
+        return this._posts.filter(p => p.isActive);
     }
 
     getPost(postId: number) : Post | undefined{
@@ -62,6 +82,8 @@ export class PostMockRepository{
         const index = this._posts.findIndex(p => p.id === updatedPost.id);
         if (index !== -1) {
             this._posts[index] = updatedPost;
+            localStorage.setItem('mock_posts', JSON.stringify(this._posts));
+            
             return this._posts[index];
         }
 
@@ -71,12 +93,13 @@ export class PostMockRepository{
     createPost(post: PostCreationDTO) : Post {
         const newPost: Post = {
             ...post,
-            id: this._posts.length + 1,
+            id: this._posts.length > 0 ? Math.max(...this._posts.map(p => p.id)) + 1 : 1,
             isActive: true,
             views: 0
         }
         this._posts.push(newPost);
-        
+        localStorage.setItem('mock_posts', JSON.stringify(this._posts));
+
         return newPost;
     }
 }

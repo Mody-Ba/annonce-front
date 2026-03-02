@@ -7,6 +7,7 @@ export class MessageMockRepository {
         {
             id: 1,
             senderId: 1,
+            subject: 'Disponible',
             message: 'Bonjour, appartement disponible ?',
             sentDate: new Date('01/01/2026'),
             read: false,
@@ -15,6 +16,7 @@ export class MessageMockRepository {
         {
             id: 2,
             senderId: 1,
+            subject: 'Visite',
             message: 'Peut-on visiter ?',
             sentDate: new Date('02/01/2026'),
             read: false,

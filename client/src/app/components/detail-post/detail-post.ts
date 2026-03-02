@@ -14,6 +14,7 @@ import { Observable } from 'rxjs';
 import { AuthService } from '../../services/auth-service';
 import { Message } from '../../models/message';
 import { MessageService } from '../../services/message-service';
+import { MatIcon } from "@angular/material/icon";
 
 
 @Component({
@@ -27,15 +28,16 @@ import { MessageService } from '../../services/message-service';
     MatDividerModule,
     ReactiveFormsModule,
     MatFormFieldModule,
-    MatInputModule
-  ],
+    MatInputModule,
+    MatIcon
+],
   templateUrl: './detail-post.html',
   styleUrl: './detail-post.css'
 })
 export class DetailPost implements OnInit {
   private authService: AuthService = inject(AuthService);
   readonly isAuthenticated = this.authService.isAuthenticated;
-  
+  selectedImgIdx: number = 0;
   post$: Observable<Post> | undefined;
   contactForm!: FormGroup;
 
@@ -55,8 +57,13 @@ export class DetailPost implements OnInit {
 
     this.route.paramMap.subscribe(params => {
       const id = Number(params.get('idx'));
-      this.post$ = this.postService.getPost(id);
+      this.post$ = this.postService.getPostWithDetails(id);
+      this.postService.viewPost(id).subscribe();
     });
+  }
+
+  selectImage(idx: number){
+    this.selectedImgIdx = idx;
   }
 
   getMapUrl(post: Post): SafeResourceUrl {
@@ -78,6 +85,7 @@ export class DetailPost implements OnInit {
       const newMessage: Message = {
         senderId: this.authService.user()!.id,
         message: this.contactForm.value.message,
+        subject: this.contactForm.value.subject,
         sentDate: new Date(),
         read: false,
         postId: Number(this.route.snapshot.paramMap.get('idx'))

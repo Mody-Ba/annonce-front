@@ -5,6 +5,7 @@ export interface Message {
   postId: number;
   senderId: number;
   sender?: User;
+  subject: string;
   message: string;
   sentDate: Date;
   read: boolean;

@@ -29,8 +29,6 @@ import { MatIcon } from "@angular/material/icon";
 export class UserPostComponent implements OnInit{
   posts$: Observable<Post[]> | undefined;
   displayedColumns: string[] = [
-    'id',
-    'userId',
     'title',
     'shortDescription',
     'price',

@@ -11,12 +11,16 @@ export class PostService {
     private httpClient : HttpClient
   ) {}
 
-  getPosts(){
-    return this.httpClient.get<Post[]>("api/posts");
+  getActivePosts(){
+    return this.httpClient.get<Post[]>("api/posts/active");
   }
 
   getPost(id: number){
     return this.httpClient.get<Post>(`api/posts/${id}`);
+  }
+
+  getPostWithDetails(id: number){
+    return this.httpClient.get<Post>(`api/posts/${id}/withDetails`);
   }
 
   getUserPosts(userId: number){
@@ -29,5 +33,9 @@ export class PostService {
 
   createPost(post: PostCreationDTO): Observable<Post> {
     return this.httpClient.post<Post>(`api/posts`, post);
+  }
+
+  viewPost(postId: number){
+    return this.httpClient.post(`api/posts/${postId}/view`, null)
   }
 }

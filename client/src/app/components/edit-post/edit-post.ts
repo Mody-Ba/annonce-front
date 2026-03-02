@@ -18,6 +18,7 @@ import { State } from '../../models/state';
 import { MatSelect } from '@angular/material/select';
 import { LocationService } from '../../services/location-service';
 import { User } from '../../models/user';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-edit-post',
@@ -33,7 +34,8 @@ import { User } from '../../models/user';
     RouterLink,
     MatError,
     MatSelect,
-    MatOption
+    MatOption,
+    MatCheckboxModule
 ],
   templateUrl: './edit-post.html',
   styleUrl: './edit-post.css',
@@ -64,6 +66,7 @@ export class EditPost implements OnInit{
     shortDescription: new FormControl(null, [Validators.required, Validators.minLength(15)]),
     longDescription: new FormControl(null, [Validators.required, Validators.minLength(30)]),
     images: new FormArray([], [minLenghtArray(1)]),
+    isActive: new FormControl(null)
   });
 
   get user(): User{
