@@ -24,6 +24,16 @@ export class MessageMockRepository {
         }
     ];
 
+    constructor() {
+        const savedMessages = localStorage.getItem('mock_messages');
+        if (savedMessages) {
+            this._messages = JSON.parse(savedMessages);
+            this._messages.forEach(p => {
+                p.sentDate = new Date(p.sentDate)
+            })
+        }
+    }
+
     getMessage(id: number): Message | undefined {
         return this._messages.find(m => m.id === id);
     }
@@ -32,11 +42,14 @@ export class MessageMockRepository {
         const message = this.getMessage(id);
         if(message){
             message.read = true;
+
+            localStorage.setItem('mock_messages', JSON.stringify(this._messages));
         }
     }
 
     addMessage(message: Message): void {
         this._messages.push(message);
+        localStorage.setItem('mock_messages', JSON.stringify(this._messages));
     }
 
     getMessagesForPost(postId: number): Message[] {

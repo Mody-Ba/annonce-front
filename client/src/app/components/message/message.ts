@@ -1,15 +1,16 @@
-import { Component, inject, Signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Message } from '../../models/message';
 import {FormsModule} from '@angular/forms';
 import { MessageService } from '../../services/message-service';
 import { AuthService } from '../../services/auth-service';
 import { Observable } from 'rxjs';
+import { MatDivider } from "@angular/material/divider";
 
 @Component({
   selector: 'app-message',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatDivider],
   templateUrl: './message.html',
   styleUrl: './message.css'
 })
