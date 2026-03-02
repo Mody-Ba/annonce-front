@@ -29,20 +29,12 @@ import { MatIcon } from "@angular/material/icon";
 export class UserPostComponent implements OnInit{
   posts$: Observable<Post[]> | undefined;
   displayedColumns: string[] = [
-    'id',
-    'userId',
     'title',
     'shortDescription',
-    'longDescription',
     'price',
     'availableDate',
     'isActive',
     'views',
-    'addressLine',
-    'city',
-    'state',
-    'country',
-    'user',
     'actions'
   ];
 
@@ -56,9 +48,5 @@ export class UserPostComponent implements OnInit{
       const id = Number(params.get('idx'));
       this.posts$ = this.postService.getUserPosts(id);
     });
-  }
-
-  addPost(): void {
-    // Navigate to the add post page
   }
 }

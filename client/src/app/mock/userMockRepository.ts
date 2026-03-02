@@ -35,6 +35,7 @@ export class UserMockRepository{
     }
 
     getUserFromUsernamePassword(username: string, password: string) : User | undefined{
+        console.log(this._users);
         return this._users.find(u => u.username === username && u.password === password);
     }
     
@@ -52,6 +53,8 @@ export class UserMockRepository{
     updateUser(updatedUser: User): User | undefined {
         const index = this._users.findIndex(u => u.id === updatedUser.id);
         if (index !== -1) {
+            if(!updatedUser.password)
+                updatedUser.password = this._users[index].password;
             this._users[index] = updatedUser;
             
             localStorage.setItem('mock_users', JSON.stringify(this._users));

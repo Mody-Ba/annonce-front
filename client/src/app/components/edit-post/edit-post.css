@@ -1,4 +1,4 @@
-/* Container principal */
+/* Container principal
 .edit-container {
   max-width: 650px;
   margin: 40px auto;
@@ -8,20 +8,17 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* Titre */
 .edit-container h2 {
   text-align: center;
   margin-bottom: 30px;
   font-weight: 600;
 }
 
-/* Champs */
 .full-width {
   width: 100%;
   margin-bottom: 20px;
 }
 
-/* Sections (State, Country, User) */
 .section {
   margin-top: 35px;
   padding-top: 15px;
@@ -33,17 +30,15 @@
   font-weight: 500;
 }
 
-/* Checkbox */
 mat-checkbox {
   margin: 15px 0 25px 0;
   display: block;
 }
 
-/* Bouton */
 button {
   width: 100%;
   margin-top: 20px;
   height: 45px;
   font-size: 16px;
   border-radius: 8px;
-}
+} */

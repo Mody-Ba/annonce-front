@@ -1,31 +1,42 @@
-<div class="container">
-  <h2>Messages reçus</h2>
+<div class="p-4 h-full w-full flex flex-col gap-4">
+  <div class="flex flex-col items-center gap-2 text-center">
+      <p class="text-black font-semibold text-2xl">Messages Reçus</p>
+  </div>
+  <div class="flex flex-col gap-1 h-full overflow-y-auto">
+    @for (msg of messages$ | async; track msg.id) {
+  
+      <div class="message-card flex flex-col gap-2 " [class.unread]="!msg.read">
+  
+        <div class="header">
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="text-xl font-semibold">
+              {{ msg.sender?.firstName }} {{ msg.sender?.lastName }}
+            </p>
+            <p class="text-base text-gray-500">
+              {{ msg.sender?.email }}
+            </p>
+          </div>
+          <span>{{ msg.sentDate.toLocaleDateString() }}</span>
+        </div>
 
-  @for (msg of messages$ | async; track msg.id) {
-
-    <div class="message-card" [class.unread]="!msg.read">
-
-      <div class="header">
-        <strong>{{ msg.sender?.firstName }} {{ msg.sender?.lastName }}</strong>
-        <span>{{ msg.sentDate }}</span>
+        <mat-divider></mat-divider>
+        
+        <p class="text-lg font-semibold">
+          {{ msg.subject }}
+        </p>
+        
+        <div class="content">
+          {{ msg.message }}
+        </div>
+  
+        @if (!msg.read) {
+          <button (click)="markAsRead(msg)">
+            Marquer comme lu
+          </button>
+        }
+  
       </div>
-
-      <div class="email">
-        {{ msg.sender?.email }}
-      </div>
-
-      <div class="content">
-        {{ msg.message }}
-      </div>
-
-      @if (!msg.read) {
-        <button (click)="markAsRead(msg)">
-          Marquer comme lu
-        </button>
-      }
-
-    </div>
-
-  }
+    }
+  </div>
 
 </div>

@@ -1,21 +1,34 @@
-<div class="max-w-3xl mx-auto my-10 p-8 bg-white rounded-xl shadow-md">
-    <h2 class="text-3xl font-bold text-center mb-6">Mon Profil</h2>
-  
-    <form [formGroup]="userForm" (ngSubmit)="saveProfile()" class="flex flex-col gap-4">
-      
-      <div class="flex gap-4">
+<div class="flex p-10 justify-center w-full h-full">
+  <div class="flex flex-col w-fit p-8 gap-4 bg-white rounded-xl shadow-md h-full overflow-auto">
+    <h2 class="text-3xl font-bold text-center">Mon Profil</h2>
+    
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="flex flex-col gap-2">
+        
+      <div class="flex w-full justify-between flex-col lg:flex-row lg:gap-4">
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>Prénom</mat-label>
           <input matInput formControlName="firstName">
+          @if(profileForm.controls['firstName'].hasError('required')){
+              <mat-error>Le prénom est <strong>requis</strong></mat-error>
+          }
+          @if(profileForm.controls['firstName'].hasError('minlength')){
+              <mat-error>Le prénom doit contenir au moins <strong>2</strong> caractères</mat-error>
+          }
         </mat-form-field>
   
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>Nom</mat-label>
           <input matInput formControlName="lastName">
+          @if(profileForm.controls['lastName'].hasError('required')){
+              <mat-error>Le nom est <strong>requis</strong></mat-error>
+          }
+          @if(profileForm.controls['lastName'].hasError('minlength')){
+              <mat-error>Le nom doit contenir au moins <strong>2</strong> caractères</mat-error>
+          }
         </mat-form-field>
       </div>
   
-      <div class="flex gap-4">
+      <div class="flex w-full justify-between flex-col lg:flex-row lg:gap-4">
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>Nom d'utilisateur</mat-label>
           <input matInput formControlName="username">
@@ -24,53 +37,84 @@
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>E-mail</mat-label>
           <input matInput formControlName="email" type="email">
+          @if(profileForm.controls['email'].hasError('required')){
+              <mat-error>Le email est <strong>requis</strong></mat-error>
+          }
+          @if(profileForm.controls['email'].hasError('email')){
+              <mat-error>Le email ne respecte pas le format</mat-error>
+          }
         </mat-form-field>
       </div>
-  
+    
       <div class="p-4 border border-gray-200 rounded-md">
         <h3 class="text-lg font-semibold mb-2">Téléphones</h3>
-        <div formArrayName="phoneNumbers">
-          <div *ngFor="let phone of phoneNumbers.controls; let i = index" class="flex gap-2 items-center">
-            <mat-form-field appearance="outline" class="w-full">
-              <mat-label>Numéro {{ i + 1 }}</mat-label>
-              <input matInput [formControlName]="i">
-            </mat-form-field>
-            <button mat-icon-button color="warn" type="button" (click)="removePhone(i)" [disabled]="phoneNumbers.length === 1">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
+        <div formArrayName="phoneNumbers" class="flex flex-col gap-2 items-center">
+          @for(phoneNumber of phoneNumbersFormArray.controls; let i = $index; track i){
+            <div class="flex gap-2 w-full items-start">
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Numéro {{ i + 1 }}</mat-label>
+                <input matInput [formControlName]="i">
+                @if(phoneNumbersFormArray.controls[i].hasError('required')){
+                    <mat-error>Le numéro de téléphone est <strong>requis</strong></mat-error>
+                }
+              </mat-form-field>
+              <button mat-icon-button color="warn" class="mt-2" type="button" (click)="removePhone(i)" [disabled]="phoneNumbersFormArray.length === 1">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          }
         </div>
         <button mat-button color="primary" type="button" (click)="addPhone()">
           <mat-icon>add</mat-icon> Ajouter un numéro
         </button>
       </div>
-  
+    
       <h3 class="text-lg font-semibold mt-4">Adresse Personnelle</h3>
-      
+        
       <mat-form-field appearance="outline" class="w-full">
         <mat-label>Adresse</mat-label>
         <input matInput formControlName="addressLine">
+        @if(profileForm.controls['addressLine'].hasError('required')){
+          <mat-error>L'adresse est <strong>requise</strong></mat-error>
+        }
       </mat-form-field>
-  
-      <div class="flex gap-4">
+      <div class="flex w-full justify-between flex-col lg:flex-row lg:gap-4">
         <mat-form-field appearance="outline" class="w-full">
           <mat-label>Ville</mat-label>
           <input matInput formControlName="city">
+          @if(profileForm.controls['city'].hasError('required')){
+            <mat-error>La ville est <strong>requise</strong></mat-error>
+          }
         </mat-form-field>
   
         <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Pays</mat-label>
+          <mat-select placeholder="Sélectionnez..." formControlName="countryId">
+            @for(country of countries; track country.id) {
+                <mat-option [value]="country.id">{{ country.name }}</mat-option>
+            }
+          </mat-select>
+          @if(profileForm.controls['countryId'].hasError('required')){
+            <mat-error>Le pays est <strong>requise</strong></mat-error>
+          }
+        </mat-form-field>
+  
+        <mat-form-field id="stateId" appearance="outline" class="w-full">
           <mat-label>Province / État (ID)</mat-label>
-          <input matInput formControlName="stateId">
-        </mat-form-field>
-  
-        <mat-form-field appearance="outline" class="w-full">
-          <mat-label>Pays (ID)</mat-label>
-          <input matInput formControlName="countryId">
+          <mat-select placeholder="Sélectionnez..." formControlName="stateId">
+            @for(state of states; track state.id) {
+                <mat-option [value]="state.id">{{ state.name }}</mat-option>
+            }
+          </mat-select>
+          @if(profileForm.controls['stateId'].hasError('required')){
+            <mat-error>L'état/provice est <strong>requis</strong></mat-error>
+          }
         </mat-form-field>
       </div>
-  
+    
       <button mat-flat-button color="primary" type="submit" class="mt-4 py-6 text-lg">
         Enregistrer les modifications
       </button>
     </form>
   </div>
+</div>

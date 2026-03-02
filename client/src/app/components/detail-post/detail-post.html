@@ -1,73 +1,84 @@
 @if(post$ | async; as post){
-  <mat-card class="detail-card">
-    <mat-card-content>
-      <mat-card-title>
-        {{ post.title }}
-      </mat-card-title>
-    
-      <mat-card-subtitle>
-        {{ post.price }} $ • {{ post.city }}
-      </mat-card-subtitle>
-    
-      <mat-divider></mat-divider>
-
-      <h3>Informations</h3>
-
-      <p><strong>ID :</strong> {{ post.id }}</p>
-      <p><strong>Date :</strong> {{ post.availableDate | date }}</p>
-      <p><strong>Actif :</strong> {{ post.isActive ? 'Oui' : 'Non' }}</p>
-      <p><strong>Vues :</strong> {{ post.views }}</p>
-
-      <mat-divider></mat-divider>
-
-      <h3>Localisation</h3>
-
-      <p><strong>Adresse :</strong> {{ post.addressLine }}</p>
-      <p><strong>Ville :</strong> {{ post.city }}</p>
-      <p><strong>Province :</strong> {{ post.state?.name }}</p>
-      <p><strong>Pays :</strong> {{ post.country?.name }}</p>
-
-      <div class="map-container">
-        <iframe 
-          class="map-frame"
-          [src]="getMapUrl(post)" 
-          allowfullscreen>
-        </iframe>
-      </div>
-
-      <mat-divider></mat-divider>
-
-      <h3>Propriétaire</h3>
-
-      <p><strong>Nom :</strong> {{ post.user?.firstName }} {{ post.user?.lastName }}</p>
-      <p><strong>Email :</strong> {{ post.user?.email }}</p>
-
-      <mat-divider style="margin: 20px 0;"></mat-divider>
-      <h3>Contacter l'annonceur</h3>
-      
-      @if (isAuthenticated()) {
-        <form [formGroup]="contactForm" (ngSubmit)="sendMessage()" style="display: flex; flex-direction: column; gap: 10px;">
-          <mat-form-field appearance="outline" style="width: 100%;">
-            <mat-label>Sujet</mat-label>
-            <input matInput formControlName="subject" placeholder="Ex: Intéressé par votre annonce">
-          </mat-form-field>
-          <mat-form-field appearance="outline" style="width: 100%;">
-            <mat-label>Message</mat-label>
-            <textarea matInput formControlName="message" rows="4" placeholder="Bonjour, votre annonce m'intéresse..."></textarea>
-          </mat-form-field>
-          <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">
-            Envoyer le message
-          </button>
-        </form>
-      } @else {
-        <div style="padding: 20px; background-color: #f3f4f6; border-radius: 8px; text-align: center;">
-          <p style="margin-bottom: 15px; color: #4b5563;">Vous devez être connecté pour interagir avec les annonceurs.</p>
-          <button mat-raised-button color="primary" routerLink="/login">Se connecter</button>
+  <div class="flex w-full justify-center p-5">
+    <div class="flex flex-col gap-4 justify-center items-center">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <p class="text-2xl">{{post.title}}</p>
+          <p class="text-blue-950 font-semibold text-xl">{{ post.price }} $<small class="font-normal">/mois</small></p>
         </div>
-      }
-    </mat-card-content>
-    <mat-card-actions align="end">
-      <button mat-stroked-button routerLink="/">Retour</button>
-    </mat-card-actions>
-  </mat-card>
+        <div class="flex gap-4 h-full justify-between flex-col xl:flex-row">
+          <div class="flex flex-col max-w-200 min-w-0 justify-center gap-2">
+            <div class="flex flex-col relative justify-center items-center max-w-full aspect-video bg-gray-200 rounded-md">
+              <img class="object-contain h-full w-full" src="/images/{{post.images[selectedImgIdx]}}">
+              <div class="absolute bottom-3 left-3 bg-gray-800 opacity-50 pt-1 pb-1 pl-2 pr-2 rounded-md">
+                <p class="text-white">{{selectedImgIdx+1}} / {{post.images.length}}</p>
+              </div>
+            </div>
+            <div class="flex gap-2 justify-start max-h-20 w-full overflow-x-auto overflow-y-hidden">
+              @for(img of post.images; track i; let i = $index){
+                <div class="aspect-video rounded-md bg-gray-200 hover:cursor-pointer"
+                  [class.border-2]="selectedImgIdx === i" [class.border-blue-900]="selectedImgIdx === i"
+                  (click)="selectImage(i)">
+                    <img class="object-contain h-full w-full" src="/images/{{post.images[i]}}">
+                </div>
+              }
+            </div>
+          </div>
+          <div class="bg-white rounded-md p-4 shadow-md flex flex-col justify-start gap-4 xl:w-100" style="height: 100%;">
+            <p class="text-lg font-semibold">Informations</p>
+            <span class="flex items-center gap-2">
+              <mat-icon>location_on</mat-icon>
+              <p class="text-base">{{post.addressLine}}, {{post.city}}, {{post.stateId}}, {{post.countryId}}</p>
+            </span>
+            <span class="flex items-center gap-2">
+              <mat-icon>calendar_today</mat-icon>
+              <p class="text-base">{{post.availableDate.toLocaleDateString()}}</p>
+            </span>
+            <div class="flex items-start flex-col gap-2">
+              <p class="text-base font-semibold">Détails</p>
+              <p class="text-base text-wrap wrap-anywhere">{{post.shortDescription}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-md flex flex-col gap-2 w-full">
+        <p class="text-xl font-medium">Description</p>
+        <mat-divider></mat-divider>
+        <p class="text-base text-wrap wrap-anywhere">{{post.longDescription}}</p>
+      </div>
+      <div class="flex flex-col w-full">
+        <p class="text-xl font-medium">Location</p>
+        <div class="map-container">
+          <iframe 
+            class="map-frame"
+            [src]="getMapUrl(post)" 
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 w-full">
+        <p class="text-xl font-medium">Contacter le vendeur</p>
+        @if (isAuthenticated()) {
+          <form [formGroup]="contactForm" (ngSubmit)="sendMessage()" class="flex flex-col gap-2 p-4 bg-white rounded-md shadow-md">
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Sujet</mat-label>
+              <input matInput formControlName="subject" placeholder="Ex: Intéressé par votre annonce">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Message</mat-label>
+              <textarea matInput formControlName="message" rows="4" placeholder="Bonjour, votre annonce m'intéresse..."></textarea>
+            </mat-form-field>
+            <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">
+              Envoyer le message
+            </button>
+          </form>
+        } @else {
+          <div class="flex flex-col gap-2 p-4 bg-white rounded-md shadow-md">
+            <p style="margin-bottom: 15px; color: #4b5563;">Vous devez être connecté pour interagir avec les annonceurs.</p>
+            <button mat-raised-button color="primary" routerLink="/login">Se connecter</button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
 }
