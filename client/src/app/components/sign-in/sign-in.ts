@@ -63,6 +63,7 @@ export class SignIn implements OnInit {
     email: new FormControl(null, [Validators.required, Validators.email]),
     phoneNumber: new FormControl(null, [Validators.required]),
     addressLine: new FormControl(null, [Validators.required]),
+    city: new FormControl(null, [Validators.required]),
     countryId: new FormControl(null, [Validators.required]),
     stateId: new FormControl({value: null, disabled: true}, [Validators.required]),
     password: new FormControl(null, [Validators.required]),
